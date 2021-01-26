@@ -58,5 +58,6 @@ vyos@vyos01# save
 vyos@vyos01:~$ show vrrp
 Name      Interface    VRID    State    Last Transition
 --------  -----------  ------  -------  -----------------
+intgroup7 eth1         15      MASTER   7s
 wangroup7 eth0         157     MASTER   7s
 ```
