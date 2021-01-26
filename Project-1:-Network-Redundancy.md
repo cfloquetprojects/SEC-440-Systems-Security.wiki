@@ -18,20 +18,37 @@ vyos@vyos# save
 ```
 
 ## VRRP/Redundancy Config
+### Syntax: 
+- set high-availability vrrp group *insert custom group name of routers*:
+> * hello-source-address - Use Unicast communication to establish VRRP between two routers, insert your interface IP. 
+> *  peer-address - The target address you want to establish VRRP with.
+
  - We must configure high availability VRRP on each of our vyos boxes to ensure the continued availability of our vyos gateways, and I started doing that by first configuring the 'hello-source-address' as well as interface fields. 
 ```
-vyos@vyos# set high-availability vrrp group public hello-source-address '10.0.17.X'
-vyos@vyos# set high-availability vrrp group public interface 'eth0'
-vyos@vyos# set high-availability vrrp group public peer-address '10.0.17.X'
-vyos@vyos# set high-availability vrrp group public no-preempt
+vyos@vyos01# set high-availability vrrp group wangroup7 hello-source-address '10.0.17.17'
+vyos@vyos01# set high-availability vrrp group wangroup7 interface 'eth0'
+vyos@vyos01# set high-availability vrrp group wangroup7 peer-address '10.0.17.57'
+vyos@vyos01# set high-availability vrrp group wangroup7 no-preempt
+```
+- I made similar configurations for internal gateway failover using the commands below, and made sure to create a new 'intgroup7' group to define the peers in. 
+```
+vyos@vyos01# set high-availability vrrp group intgroup7 hello-source-address '10.0.5.2'
+vyos@vyos01# set high-availability vrrp group intgroup7 interface 'eth1'
+vyos@vyos01# set high-availability vrrp group intgroup7 peer-address '10.0.5.3'
+vyos@vyos01# set high-availability vrrp group intgroup7 no-preempt
 ```
 - I then had to define the 'priority' of the gateway as well as the virtual address and virtual router ID number. 
 ```
-vyos@vyos# set high-availability vrrp group public priority '200'
-vyos@vyos# set high-availability vrrp group public virtual-address '10.0.17.77'
-vyos@vyos# set high-availability vrrp group public vrid '157'
-vyos@vyos# commit
-vyos@vyos# save
+vyos@vyos01# set high-availability vrrp group wangroup7 priority '200'
+vyos@vyos01# set high-availability vrrp group wangroup7 virtual-address '10.0.17.77'
+vyos@vyos01# set high-availability vrrp group wangroup7 vrid '157'
+vyos@vyos01# set high-availability vrrp group intgroup7 priority '200'
+vyos@vyos01# set high-availability vrrp group intgroup7 virtual-address '10.0.5.1'
+# I documented changing the VRID for the internal networks within my submission, 
+# and made sure it was out of the range of the ones used by fellow students for this assignment. 
+vyos@vyos01# set high-availability vrrp group intgroup7 vrid '15'
+vyos@vyos01# commit
+vyos@vyos01# save
 ```
  - I then repeated those commands by copying them into an SSH terminal for vyos02, while changing the associated IP addresses, and reducing the priority from 200 down to 100. After configuring, commiting, and saving, I was able to test the master/backup relationship with the following:
 ```
