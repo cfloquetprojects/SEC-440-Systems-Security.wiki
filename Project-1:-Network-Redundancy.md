@@ -40,13 +40,13 @@ vyos@vyos01# set high-availability vrrp group intgroup7 no-preempt
 - I then had to define the 'priority' of the gateway as well as the virtual address and virtual router ID number. 
 ```
 vyos@vyos01# set high-availability vrrp group wangroup7 priority '200'
-vyos@vyos01# set high-availability vrrp group wangroup7 virtual-address '10.0.17.77'
+vyos@vyos01# set high-availability vrrp group wangroup7 virtual-address '10.0.17.77/24'
 vyos@vyos01# set high-availability vrrp group wangroup7 vrid '157'
 ```
 - I repeated those commands in vyos02 to establish internal VRRP 
 ```
 vyos@vyos01# set high-availability vrrp group intgroup7 priority '200'
-vyos@vyos01# set high-availability vrrp group intgroup7 virtual-address '10.0.5.1'
+vyos@vyos01# set high-availability vrrp group intgroup7 virtual-address '10.0.5.1/24'
 # I documented changing the VRID for the internal networks within my submission, 
 # and made sure it was out of the range of the ones used by fellow students for this assignment. 
 vyos@vyos01# set high-availability vrrp group intgroup7 vrid '15'
