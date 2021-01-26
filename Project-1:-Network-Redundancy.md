@@ -34,3 +34,9 @@ vyos@vyos# commit
 vyos@vyos# save
 ```
  - I then repeated those commands by copying them into an SSH terminal for vyos02, while changing the associated IP addresses, and reducing the priority from 200 down to 100. After configuring, commiting, and saving, I was able to test the master/backup relationship with the following:
+```
+vyos@vyos01:~$ show vrrp
+Name      Interface    VRID    State    Last Transition
+--------  -----------  ------  -------  -----------------
+wangroup7 eth0         157     MASTER   7s
+```
