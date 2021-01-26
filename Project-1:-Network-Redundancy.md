@@ -42,6 +42,9 @@ vyos@vyos01# set high-availability vrrp group intgroup7 no-preempt
 vyos@vyos01# set high-availability vrrp group wangroup7 priority '200'
 vyos@vyos01# set high-availability vrrp group wangroup7 virtual-address '10.0.17.77'
 vyos@vyos01# set high-availability vrrp group wangroup7 vrid '157'
+```
+- I repeated those commands in vyos02 to establish internal VRRP 
+```
 vyos@vyos01# set high-availability vrrp group intgroup7 priority '200'
 vyos@vyos01# set high-availability vrrp group intgroup7 virtual-address '10.0.5.1'
 # I documented changing the VRID for the internal networks within my submission, 
