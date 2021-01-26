@@ -6,8 +6,8 @@ vyos@vyos# set system host-name vyos01
 vyos@vyos# set interfaces ethernet eth0 description WAN
 vyos@vyos# set interfaces ethernet eth1 description LAN
 vyos@vyos# delete interfaces ethernet eth0 address dhcp
-vyos@vyos# set interfaces ethernet eth0 address 10.0.17.146/24 
-vyos@vyos# set interfaces ethernet eth1 address 172.16.50.2/29
+vyos@vyos# set interfaces ethernet eth0 address 10.0.17.X/24 
+vyos@vyos# set interfaces ethernet eth1 address 10.0.5.X/24
 ```
 - Then I added a static route to forward all new traffic to the proper gateway on the WAN, and saved the config:\
 ```
@@ -18,4 +18,18 @@ vyos@vyos# save
 ```
 
 ## VRRP/Redundancy Config
-
+ - We must configure high availability VRRP on each of our vyos boxes to ensure the continued availability of our vyos gateways, and I started doing that by first configuring the 'hello-source-address' as well as interface fields. 
+```
+vyos@vyos# set high-availability vrrp group public hello-source-address '10.0.17.X'
+vyos@vyos# set high-availability vrrp group public interface 'eth0'
+vyos@vyos# set high-availability vrrp group public peer-address '10.0.17.X'
+vyos@vyos# set high-availability vrrp group public no-preempt
+```
+- I then had to define the 'priority' of the gateway as well as the virtual address and virtual router ID number. 
+```
+vyos@vyos# set high-availability vrrp group public priority '200'
+vyos@vyos# set high-availability vrrp group public virtual-address '10.0.17.77'
+vyos@vyos# set high-availability vrrp group public vrid '157'
+vyos@vyos# commit
+vyos@vyos# save
+```
