@@ -33,3 +33,4 @@ vyos@vyos# set high-availability vrrp group public vrid '157'
 vyos@vyos# commit
 vyos@vyos# save
 ```
+ - I then repeated those commands by copying them into an SSH terminal for vyos02, while changing the associated IP addresses, and reducing the priority from 200 down to 100. After configuring, commiting, and saving, I was able to test the master/backup relationship with the following:
