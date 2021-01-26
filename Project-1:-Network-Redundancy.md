@@ -1,5 +1,5 @@
 ## Initial Config:
- - First I made sure to manually assign the proper static IP addresses using the lab network assignments:\
+ - First I made sure to manually assign the proper static IP addresses using the lab network assignments:
 ```
 vyos@vyos:~$ configure
 vyos@vyos# set system host-name vyos01
@@ -9,7 +9,7 @@ vyos@vyos# delete interfaces ethernet eth0 address dhcp
 vyos@vyos# set interfaces ethernet eth0 address 10.0.17.X/24 
 vyos@vyos# set interfaces ethernet eth1 address 10.0.5.X/24
 ```
-- Then I added a static route to forward all new traffic to the proper gateway on the WAN, and saved the config:\
+- Then I added a static route to forward all new traffic to the proper gateway on the WAN, and saved the config:
 ```
 vyos@vyos# set protocols static route 0.0.0.0/24 next-hop 10.0.17.2
 vyos@vyos# set system name-server 10.0.17.2
@@ -17,7 +17,7 @@ vyos@vyos# commit
 vyos@vyos# save
 ```
 
-## VRRP/Redundancy Config
+## VRRP High-Availability Config
 ### Syntax: 
 - set high-availability vrrp group *insert custom group name of routers*:
 > * hello-source-address - Use Unicast communication to establish VRRP between two routers, insert your interface IP. 
@@ -60,4 +60,10 @@ Name      Interface    VRID    State    Last Transition
 --------  -----------  ------  -------  -----------------
 intgroup7 eth1         15      MASTER   7s
 wangroup7 eth0         157     MASTER   7s
+
+vyos@vyos02:~$ show vrrp
+Name      Interface    VRID    State    Last Transition
+--------  -----------  ------  -------  -----------------
+intgroup7 eth1         15      BACKUP   49s
+wangroup7 eth0         157     BACKUP   49s
 ```
