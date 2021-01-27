@@ -67,3 +67,42 @@ Name      Interface    VRID    State    Last Transition
 intgroup7 eth1         15      BACKUP   49s
 wangroup7 eth0         157     BACKUP   49s
 ```
+
+## Establish Firewall Zones and Rules
+ - I then began working on establishing firewall zones on both routers, and creating default drop policies for the firewall I placed between the two LAN/WAN zones I created. 
+```
+vyos@vyos01# set zone-policy zone WAN interface eth0
+vyos@vyos01# set zone-policy zone LAN interface eth1
+vyos@vyos01# set firewall name WAN-to-LAN default-action drop
+vyos@vyos01# set firewall name LAN-to-WAN default-action drop
+```
+- I then began allowing traffic by creating an action accept from LAN-to-WAN for all traffic, as well as rules allowing for ICMP, SSH, and HTTP traffic to sent to and from web01 at 10.0.5.100. 
+```
+vyos@vyos01# set firewall name LAN-to-WAN rule 1 action accept
+vyos@vyos01# set firewall name WAN-to-LAN rule 1 action accept
+vyos@vyos01# set firewall name WAN-to-LAN rule 1 state established enable
+vyos@vyos01# set firewall name WAN-to-LAN rule 10 action accept
+vyos@vyos01# set firewall name WAN-to-LAN rule 10 destination address 10.0.5.100
+vyos@vyos01# set firewall name WAN-to-LAN rule 10 destination port 80
+vyos@vyos01# set firewall name WAN-to-LAN rule 10 protocol tcp
+vyos@vyos01# set firewall name WAN-to-LAN rule 20 action accept
+vyos@vyos01# set firewall name WAN-to-LAN rule 20 destination address 10.0.5.100
+vyos@vyos01# set firewall name WAN-to-LAN rule 20 destination port 22
+vyos@vyos01# set firewall name WAN-to-LAN rule 20 protocol tcp
+vyos@vyos01# set firewall name WAN-to-LAN rule 30 action accept
+vyos@vyos01# set firewall name WAN-to-LAN rule 30 destination address 10.0.5.6
+vyos@vyos01# set firewall name WAN-to-LAN rule 30 protocol ICMP
+```
+ - I was able to quickly deploy these rules by copying them from a doc on the ubuntu box into an SSH terminal for vyos02. I then moved onto writing some NAT source/destination rules to allow for traffic flow and also port forwarding using the following commands:
+```
+vyos@vyos01# set nat destination rule 10 description "Port Forwarding for WEB01"
+vyos@vyos01# set nat destination rule 10 destination port 80
+vyos@vyos01# set nat destination rule 10 inbound-interface eth0
+vyos@vyos01# set nat destination rule 10 protocol tcp
+vyos@vyos01# set nat destination rule 10 translation address 10.0.5.100
+vyos@vyos01# set nat source rule 10 description "NAT from LAN to WAN"
+vyos@vyos01# set nat source rule 10 outbound-interface eth0
+vyos@vyos01# set nat source rule 10 source address 10.0.5.0/24
+vyos@vyos01# set nat source rule 10 translation address masquerade
+```
+
