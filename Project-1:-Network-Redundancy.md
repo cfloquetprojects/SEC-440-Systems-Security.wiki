@@ -108,3 +108,21 @@ vyos@vyos01# set nat source rule 10 source address 10.0.5.0/24
 vyos@vyos01# set nat source rule 10 translation address masquerade
 ```
 
+## Installing/Configuring Web Server & MFA SSH on Web01:
+ - First thing I did was edit the /etc/ssh/sshd_config file to disallow root login on SSH, given that we are allowing SSH logins through our firewall from the WAN. I then added the elevated user 'cfloquet' to use when accessing via SSH.  
+ - After setting a static IP address of 10.0.5.100, I enabled and adjusted firewalld to allow for the http service as well as the ssh service (which was already allowed). 
+```
+[cfloquet@web01-cfloquet ~]$ sudo firewall-cmd --add-service=http --permanent
+[cfloquet@web01-cfloquet ~]$ sudo firewall-cmd --add-service=https --permanent
+[cfloquet@web01-cfloquet ~]$ sudo firewall-cmd --reload
+[cfloquet@web01-cfloquet ~]$ sudo firewall-cmd --list-all
+```
+ - I then moved on to installing apache web server, to use as the web server for web01. The final line replaces the default test web page with a custom one with a hostname unique to our server. 
+```
+[cfloquet@web01-cfloquet ~]$ yum -y install httpd
+[cfloquet@web01-cfloquet ~]$ systemctl enable httpd
+[cfloquet@web01-cfloquet ~]$ systemctl start httpd
+[cfloquet@web01-cfloquet ~]$ systemctl status httpd
+[cfloquet@web01-cfloquet ~]$ cat "web01-cfloquet" >> /var/www/html/index.html
+```
+
