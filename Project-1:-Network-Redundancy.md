@@ -108,12 +108,12 @@ vyos@vyos01# set nat source rule 10 source address 10.0.5.0/24
 vyos@vyos01# set nat source rule 10 translation address masquerade
 ```
 
-## Installing/Configuring Web Server & MFA SSH on Web01:
+## Installing/Configuring Web Server:
  - First thing I did was edit the /etc/ssh/sshd_config file to disallow root login on SSH, given that we are allowing SSH logins through our firewall from the WAN. I then added the elevated user 'cfloquet' to use when accessing via SSH.  
- - After setting a static IP address of 10.0.5.100, I enabled and adjusted firewalld to allow for the http service as well as the ssh service (which was already allowed). 
+ - After setting a static IP address of 10.0.5.100, I enabled and adjusted firewalld to allow for the http/s service as well as the ssh service (which was already allowed). 
 ```
-[cfloquet@web01-cfloquet ~]$ sudo firewall-cmd --add-service=http --permanent
-[cfloquet@web01-cfloquet ~]$ sudo firewall-cmd --add-service=https --permanent
+[cfloquet@web01-cfloquet ~]$ sudo firewall-cmd --add-port=80/tcp --permanent
+[cfloquet@web01-cfloquet ~]$ sudo firewall-cmd --add-port=443/tcp --permanent
 [cfloquet@web01-cfloquet ~]$ sudo firewall-cmd --reload
 [cfloquet@web01-cfloquet ~]$ sudo firewall-cmd --list-all
 ```
@@ -125,4 +125,25 @@ vyos@vyos01# set nat source rule 10 translation address masquerade
 [cfloquet@web01-cfloquet ~]$ systemctl status httpd
 [cfloquet@web01-cfloquet ~]$ cat "web01-cfloquet" >> /var/www/html/index.html
 ```
-
+ - I was able to test connection of xubuntu-wan to web01 via SSH and HTTP by executing the following commands on xubuntu-wan:
+```
+# We have not configured MFA yet, but we should be able to login with a user account. 
+champuser@xubuntu:~$ ssh cfloquet@10.0.5.100
+#check return of primary gateway IP
+champuser@xubuntu:~$ curl 10.0.17.17
+#check return of virtual redundant IP
+champuser@xubuntu:~$ curl 10.0.17.77
+# This should show that the MAC of our virtual IP (10.0.17.77) matches that of our P1 server (10.0.17.17)
+champuser@xubuntu:~$ arp -a
+```
+## MFA SSH on Web01
+ - Adding MFA to SSH on CentOS isn't as hard as I expected, and began with me installing the google-authenticator package. 
+```
+[cfloquet@web01-cfloquet ~]$ sudo yum -y install google-authenticator
+[cfloquet@web01-cfloquet ~]$ google-authenticator
+```
+ - I was then able to scan a QR code allowing me to add that account to my Google Auth app on my phone. I answered 'y' to all security related options, which after reading mostly prevented against MITM attacks by enabling more security features. 
+ - I then had to add the following line to the bottom of the /etc/pam.d/sshd file on the web01-cfloquet host. \
+`auth required pam_google_authenticator.so`
+ - Next I went into /etc/ssh/sshd_config and uncommented "ChallengeResponseAuthentication yes". Also this is an excellent opportunity to prevent root logins as well if you haven't done so already. 
+ - Finally I restarted the sshd service, and tested the SSH login from xubuntu-WAN where I was prompted for both my password and my two factor code. 
