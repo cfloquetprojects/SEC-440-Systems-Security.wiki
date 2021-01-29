@@ -10,3 +10,7 @@
 | 6  | Now from xubuntu-lan (after testing dns & internet) use ARP to show VRRP  | arp -a  |
 | 7  | Gateway disconnection check (uncheck interface on vyos01)  | Disconnect interface, rerun 1-4     |
 | 8  | Use tracepath to show each step along route to champlain.edu  | tracepath -m 3 champlain.edu     |
+
+## Video Demo of Test Commands:
+
+[Link to Panopto Video Demo](https://pro.panopto.com/Panopto/Pages/Viewer.aspx?tid=fe7ffbe8-8105-4135-988c-acbf01661af2)
