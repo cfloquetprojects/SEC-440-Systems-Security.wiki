@@ -97,11 +97,18 @@ vyos@vyos01# set zone-policy zone LAN from WAN firewall name WAN-to-LAN
 ```
  - I was able to quickly deploy these rules by copying them from a doc on the ubuntu box into an SSH terminal for vyos02. I then moved onto writing some NAT source/destination rules to allow for traffic flow and also port forwarding using the following commands:
 ```
-vyos@vyos01# set nat destination rule 10 description "Port Forwarding for WEB01"
+vyos@vyos01# set nat destination rule 10 description "HTTP Port Forwarding for WEB01"
 vyos@vyos01# set nat destination rule 10 destination port 80
 vyos@vyos01# set nat destination rule 10 inbound-interface eth0
 vyos@vyos01# set nat destination rule 10 protocol tcp
 vyos@vyos01# set nat destination rule 10 translation address 10.0.5.100
+# Now we will repeat a similar set of commands to allow for SSH port forwarding
+vyos@vyos01# set nat destination rule 20 description "SSH Port Forwarding for WEB01"
+vyos@vyos01# set nat destination rule 20 destination port 22
+vyos@vyos01# set nat destination rule 20 inbound-interface eth0
+vyos@vyos01# set nat destination rule 20 protocol tcp
+vyos@vyos01# set nat destination rule 20 translation address 10.0.5.100
+# Now we define the source NAT, allowing traffic flow between the two networks. 
 vyos@vyos01# set nat source rule 10 description "NAT from LAN to WAN"
 vyos@vyos01# set nat source rule 10 outbound-interface eth0
 vyos@vyos01# set nat source rule 10 source address 10.0.5.0/24
