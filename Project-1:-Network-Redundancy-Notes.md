@@ -108,11 +108,17 @@ vyos@vyos01# set nat destination rule 20 destination port 22
 vyos@vyos01# set nat destination rule 20 inbound-interface eth0
 vyos@vyos01# set nat destination rule 20 protocol tcp
 vyos@vyos01# set nat destination rule 20 translation address 10.0.5.100
-# Now we define the source NAT, allowing traffic flow between the two networks. 
+```
+- Now we define the source NAT, allowing traffic flow between the two networks. 
+```
 vyos@vyos01# set nat source rule 10 description "NAT from LAN to WAN"
 vyos@vyos01# set nat source rule 10 outbound-interface eth0
 vyos@vyos01# set nat source rule 10 source address 10.0.5.0/24
 vyos@vyos01# set nat source rule 10 translation address masquerade
+vyos@vyos01# set nat source rule 20 description "NAT from WAN to LAN"
+vyos@vyos01# set nat source rule 20 outbound-interface eth1
+vyos@vyos01# set nat source rule 20 source address 10.0.17.0/24
+vyos@vyos01# set nat source rule 20 translation address masquerade
 ```
 
 ## Installing/Configuring Web Server:
