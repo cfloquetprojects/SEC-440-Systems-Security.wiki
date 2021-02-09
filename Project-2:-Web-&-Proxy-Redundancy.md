@@ -4,7 +4,7 @@
 `vyos@vyos01# set firewall name WAN-to-LAN default-action accept`
 
 ## NetPlan Static IP Configuration:
-_Import Note: Always be sure to use spaces to indent in netplan, rather than tabs!_
+_Import Note: Always be sure to use spaces to indent in .yaml files, rather than tabs!_
  - On Ubuntu CLI hosts the .yaml file used for networking config is found at /etc/netplan
 ```
 network:
