@@ -13,6 +13,13 @@ vyos@vyos01# set firewall name WAN-to-OPT default-action accept
 vyos@vyos01# set zone-policy zone WAN from OPT firewall name OPT-to-WAN 
 vyos@vyos01# set zone-policy zone OPT from WAN firewall name WAN-to-OPT
 ```
+- I then setup source nat rules for the new 10.0.6.0/24 subnet using the following commands on both vyos01 and vyos02:
+```
+vyos@vyos# set nat source rule 30 description "NAT from LAN to WAN"
+vyos@vyos# set nat source rule 30 outbound-interface eth0
+vyos@vyos# set nat source rule 30 source address 10.0.5.0/24
+vyos@vyos# set nat source rule 30 translation address masquerade
+```
 
 ## NetPlan Static IP Configuration:
 _Import Note: Always be sure to use spaces to indent in .yaml files, rather than tabs!_
