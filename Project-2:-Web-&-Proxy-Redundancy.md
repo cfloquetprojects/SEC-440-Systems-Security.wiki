@@ -2,6 +2,15 @@
  - For Project 1 last week I had written and implemented default-deny firewall rules, which for the purpose of this lab I'm going to disable to allow for free flowing connectivity. I did this by simply enabling default-action accept for both firewalls, shown below (I repeated those commands on vyos2). \
 `vyos@vyos01# set firewall name LAN-to-WAN default-action accept`\
 `vyos@vyos01# set firewall name WAN-to-LAN default-action accept`
+ - I also needed to create a new zone and new firewalls for the new OPT network, for now we will keep them as default accept. We then need to assign the firewall to the correct zones using zone-policy:
+```
+vyos@vyos01# set zone-policy zone OPT interface eth2
+# Obviously setting a default accept policy is never a good idea for any firewall, 
+# especially one with a WAN interface, but Professor Paden said in class that 
+# firewalls can take a backseat until later this semester. 
+vyos@vyos01# set firewall name OPT-to-WAN default-action accept
+vyos@vyos01# set firewall name WAN-to-OPT default-action accept
+```
 
 ## NetPlan Static IP Configuration:
 _Import Note: Always be sure to use spaces to indent in .yaml files, rather than tabs!_
