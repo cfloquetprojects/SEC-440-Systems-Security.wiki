@@ -13,5 +13,7 @@ network:
      nameservers:
        addresses: [1.1.1.1,8.8.8.8]
 ```
-- After saving the file, to enact it just run the following command:
+- After saving the file, to enact it just run the following command:\
 `sudo netplan apply`
+
+## 
