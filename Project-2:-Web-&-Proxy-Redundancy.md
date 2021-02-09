@@ -10,6 +10,8 @@ vyos@vyos01# set zone-policy zone OPT interface eth2
 # firewalls can take a backseat until later this semester. 
 vyos@vyos01# set firewall name OPT-to-WAN default-action accept
 vyos@vyos01# set firewall name WAN-to-OPT default-action accept
+vyos@vyos01# set zone-policy zone WAN from OPT firewall name OPT-to-WAN 
+vyos@vyos01# set zone-policy zone OPT from WAN firewall name WAN-to-OPT
 ```
 
 ## NetPlan Static IP Configuration:
