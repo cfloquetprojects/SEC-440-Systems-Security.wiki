@@ -1,3 +1,8 @@
+## Vyos Router Config:
+ - For Project 1 last week I had written and implemented default-deny firewall rules, which for the purpose of this lab I'm going to disable to allow for free flowing connectivity. I did this by simply enabling default-action accept for both firewalls, shown below (I repeated those commands on vyos2).\ 
+`vyos@vyos01# set firewall name LAN-to-WAN default-action accept`
+`vyos@vyos01# set firewall name WAN-to-LAN default-action accept`
+
 ## NetPlan Static IP Configuration:
 _Import Note: Always be sure to use spaces to indent in netplan, rather than tabs!_
  - On Ubuntu CLI hosts the .yaml file used for networking config is found at /etc/netplan
