@@ -53,12 +53,15 @@ network:
 
 ## Generating SSL/TLS Certs for HAProxy:
  - HAProxy comes prebaked in Ubuntu 20.04, but we will still need to install and configure it. Before I did that, I generated the .key, .csr, .crt, and .pem files needed for a secure connection on ha01 and ha02:
+```
 champuser@ubuntu:/etc/ssl/certs# sudo openssl genrsa -out /etc/ssl/certs/haproxy.key 2048
 champuser@ubuntu:/etc/ssl/certs# sudo open ssl req -new -key /etc/ssl/certs/haproxy.key -out /etc/ssl/certs/haproxy.csr
+```
+- You will need to ensure the values below are copied consistently across all devices, and unique to yourself
 > Country Name (2 letter code) [AU]:US
 > State or Province Name (full name) [Some-State]:VT 
 > Locality Name (eg, city) []:Burlington
-> Organization Name (eg, company) [Internet Widgits Pty Ltd]:Champlain
+> Organization Name (eg, company) []:Champlain
 > Organizational Unit Name (eg, section) []:SEC440
 > Common Name (e.g. server FQDN or YOUR name) []:cfloquet
 > Email Address []:
@@ -66,5 +69,5 @@ champuser@ubuntu:/etc/ssl/certs# sudo open ssl req -new -key /etc/ssl/certs/hapr
 > Please enter the following 'extra' attributes to be sent with your certificate request
 > A challenge password []:413Norton
 > An optional company name []:413Norton
-
+```
 champuser@ubuntu:/etc/ssl/certs#
