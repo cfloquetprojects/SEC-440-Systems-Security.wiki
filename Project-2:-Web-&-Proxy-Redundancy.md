@@ -1,5 +1,5 @@
 ## Vyos Router Config:
- - For Project 1 last week I had written and implemented default-deny firewall rules, which for the purpose of this lab I'm going to disable to allow for free flowing connectivity. I did this by simply enabling default-action accept for both firewalls, shown below (I repeated those commands on vyos2). \
+ - For Project 1 last week I had written and implemented default-deny firewall rules, which for the purpose of this lab I'm going to disable to allow for free flowing connectivity. I did this by simply enabling default-action accept for both firewalls, shown below (I repeated all of the following commands within this section on vyos2 immediately after testing on vyos01). \
 `vyos@vyos01# set firewall name LAN-to-WAN default-action accept`\
 `vyos@vyos01# set firewall name WAN-to-LAN default-action accept`
  - I also needed to create a new zone and new firewalls for the new OPT network, for now we will keep them as default accept. We then need to assign the firewall to the correct zones using zone-policy:
@@ -20,7 +20,7 @@ vyos@vyos01# set firewall name OPT-to-LAN default-action accept
 vyos@vyos01# set zone-policy zone LAN from OPT firewall name OPT-to-LAN 
 vyos@vyos01# set zone-policy zone OPT from LAN firewall name LAN-to-OPT
 ```
-- I then setup source nat rules for the new 10.0.6.0/24 subnet using the following commands on both vyos01 and vyos02:
+- I then setup source nat rules for the new 10.0.6.0/24 subnet using the following commands:
 ```
 vyos@vyos# set nat source rule 30 description "NAT from OPT to WAN"
 vyos@vyos# set nat source rule 30 outbound-interface eth0
