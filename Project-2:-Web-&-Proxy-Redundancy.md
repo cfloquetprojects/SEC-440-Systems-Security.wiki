@@ -57,7 +57,8 @@ network:
 champuser@ubuntu:/etc/ssl/certs# sudo openssl genrsa -out /etc/ssl/certs/haproxy.key 2048
 champuser@ubuntu:/etc/ssl/certs# sudo open ssl req -new -key /etc/ssl/certs/haproxy.key -out /etc/ssl/certs/haproxy.csr
 ```
-- You will need to ensure the values below are copied consistently across all devices, and unique to yourself
+- You will need to ensure the values below are copied consistently across all devices, and unique to yourself:
+```
 > Country Name (2 letter code) [AU]:US
 > State or Province Name (full name) [Some-State]:VT 
 > Locality Name (eg, city) []:Burlington
@@ -65,7 +66,6 @@ champuser@ubuntu:/etc/ssl/certs# sudo open ssl req -new -key /etc/ssl/certs/hapr
 > Organizational Unit Name (eg, section) []:SEC440
 > Common Name (e.g. server FQDN or YOUR name) []:cfloquet
 > Email Address []:
-
 > Please enter the following 'extra' attributes to be sent with your certificate request
 > A challenge password []:413Norton
 > An optional company name []:413Norton
