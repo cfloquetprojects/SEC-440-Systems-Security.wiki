@@ -70,4 +70,11 @@ champuser@ubuntu:/etc/ssl/certs# sudo open ssl req -new -key /etc/ssl/certs/hapr
 > A challenge password []:413Norton
 > An optional company name []:
 ```
-champuser@ubuntu:/etc/ssl/certs#
+ - Finally we need to create a .crt file from both our generated .key as well as .csr files, and write that into a .pem file we can use for haproxy. 
+```
+champuser@ubuntu:/etc/ssl/certs# sudo openssl x509 -req -days 365 -in /etc/ssl/certs/haproxy.csr \
+                    -signkey /etc/ssl/certs/haproxy.key \
+                    -out /etc/ssl/certs/haproxy.crt 
+champuser@ubuntu:/etc/ssl/certs# sudo cat /etc/ssl/xip.io/xip.io.crt /etc/ssl/xip.io/xip.io.key \
+           | sudo tee /etc/ssl/xip.io/xip.io.pem
+```
