@@ -13,10 +13,22 @@ vyos@vyos01# set firewall name WAN-to-OPT default-action accept
 vyos@vyos01# set zone-policy zone WAN from OPT firewall name OPT-to-WAN 
 vyos@vyos01# set zone-policy zone OPT from WAN firewall name WAN-to-OPT
 ```
+- We also need to create the new firewall for between the OPT and LAN networks, which will also for now be set to default accept. 
+```
+vyos@vyos01# set firewall name LAN-to-OPT default-action accept
+vyos@vyos01# set firewall name OPT-to-LAN default-action accept
+vyos@vyos01# set zone-policy zone LAN from OPT firewall name OPT-to-LAN 
+vyos@vyos01# set zone-policy zone OPT from LAN firewall name LAN-to-OPT
+```
 - I then setup source nat rules for the new 10.0.6.0/24 subnet using the following commands on both vyos01 and vyos02:
 ```
 vyos@vyos# set nat source rule 30 description "NAT from OPT to WAN"
 vyos@vyos# set nat source rule 30 outbound-interface eth0
+vyos@vyos# set nat source rule 30 source address 10.0.6.0/24
+vyos@vyos# set nat source rule 30 translation address masquerade
+# We will repeat the NAT between OPT and LAN networks. 
+vyos@vyos# set nat source rule 30 description "NAT from OPT to LAN"
+vyos@vyos# set nat source rule 30 outbound-interface eth1
 vyos@vyos# set nat source rule 30 source address 10.0.6.0/24
 vyos@vyos# set nat source rule 30 translation address masquerade
 ```
