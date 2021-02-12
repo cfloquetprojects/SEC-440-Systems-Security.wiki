@@ -68,6 +68,6 @@ champuser@ubuntu:/etc/ssl/certs# sudo open ssl req -new -key /etc/ssl/certs/hapr
 > Email Address []:
 > Please enter the following 'extra' attributes to be sent with your certificate request
 > A challenge password []:413Norton
-> An optional company name []:413Norton
+> An optional company name []:
 ```
 champuser@ubuntu:/etc/ssl/certs#
