@@ -85,5 +85,5 @@ champuser@ubuntu:/etc/ssl/certs# sudo cat /etc/ssl/xip.io/xip.io.crt /etc/ssl/ce
  - 
 
 ## Vyos Adjusting Port Forwarding to Load Balancers:
- - Since our current config points HTTP requests to 10.0.5.100 for 
-
+ - Since our current config points HTTP requests to 10.0.5.100 for web requests, we need to change this to the redundant IP shared by out two load balancing servers:\
+`vyos@vyos# set nat destination rule 10 translation address 10.0.6.10`
