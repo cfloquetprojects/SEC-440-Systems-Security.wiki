@@ -75,6 +75,15 @@ champuser@ubuntu:/etc/ssl/certs# sudo open ssl req -new -key /etc/ssl/certs/hapr
 champuser@ubuntu:/etc/ssl/certs# sudo openssl x509 -req -days 365 -in /etc/ssl/certs/haproxy.csr \
                     -signkey /etc/ssl/certs/haproxy.key \
                     -out /etc/ssl/certs/haproxy.crt 
-champuser@ubuntu:/etc/ssl/certs# sudo cat /etc/ssl/xip.io/xip.io.crt /etc/ssl/xip.io/xip.io.key \
-           | sudo tee /etc/ssl/xip.io/xip.io.pem
+champuser@ubuntu:/etc/ssl/certs# sudo cat /etc/ssl/xip.io/xip.io.crt /etc/ssl/certs/haproxy.key \
+           | sudo tee /etc/ssl/certs/haproxy.pem
 ```
+ - I then copied the haproxy.pem file from the first load balancing box to the second using scp:\
+`champuser@ha1:~# sudo scp /etc/certs/haproxy.pem champuser@10.0.5.6:/home/champuser`
+
+## Adding VRRP to HAProxy Servers for Redundancy:
+ - 
+
+## Vyos Adjusting Port Forwarding to Load Balancers:
+ - Since our current config points HTTP requests to 10.0.5.100 for 
+
