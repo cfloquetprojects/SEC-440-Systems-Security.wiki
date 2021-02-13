@@ -95,5 +95,15 @@ vyos@vyos# set nat destination rule 15 protocol tcp
 vyos@vyos# set nat destination rule 15 translation address 10.0.6.10
 ```
 
+## Config Web01 and Web02 to field HTTPS requests:
+ - First things first, after networking our Web02 box and disabling root login, we need to install Apache:
+[champuser@web02]# sudo yum -y install httpd
+[champuser@web02]# sudo systemctl start httpd
+[champuser@web02]# sudo systemctl status httpd
+[champuser@web02]# sudo systemctl enable httpd
+- We will need to add firewall rules to allow for HTTP and HTTPS traffic:
+[champuser@web02]# sudo firewall-cmd --add-service=http --permanent
+[champuser@web02]# sudo firewall-cmd --add-service=https --permanent
+
 
 
