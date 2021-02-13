@@ -102,8 +102,59 @@ champuser@ubuntu:~# haproxy -v
  - We will mainly adding three sections to the haproxy.cfg file, each serving a different purpose:\
 `frontend`: When using a reverse proxy to hide servers, this section defines the IP's and ports that clients will be connecting to. \
 `backend`: This section defines the server (or servers) that will be fielding the requests made to the proxy server. \
-`listen`: Sort of a combination of frontend and backend, and allows us to store stats about how the proxy server is running that we can use later to see if it's working properly. \
+`listen`: Sort of a combination of frontend and backend, and allows us to store stats about how the proxy server is running that we can use later to see if it's working properly. 
+ - Now for the actual config of the haproxy.cfg file, each section that requires change has been surrounded in asterixis **:
+```
+global
+	log /dev/log	local0
+	log /dev/log	local1 notice
+	chroot /var/lib/haproxy
+	stats socket /run/haproxy/admin.sock mode 660 level admin expose-fd listeners
+	stats timeout 30s
+	user haproxy
+	group haproxy
+	daemon
 
+	ca-base /etc/ssl/certs
+	crt-base /etc/ssl/private
+
+        ssl-default-bind-ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384
+        ssl-default-bind-ciphersuites TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256
+        ssl-default-bind-options ssl-min-ver TLSv1.2 no-tls-tickets
+        **tune.ssl.default-dh-param 2048**
+
+defaults
+	log	global
+	mode	http
+	option	httplog
+	option	dontlognull
+        timeout connect 5000
+        timeout client  50000
+        timeout server  50000
+	errorfile 400 /etc/haproxy/errors/400.http
+	errorfile 403 /etc/haproxy/errors/403.http
+	errorfile 408 /etc/haproxy/errors/408.http
+	errorfile 500 /etc/haproxy/errors/500.http
+	errorfile 502 /etc/haproxy/errors/502.http
+	errorfile 503 /etc/haproxy/errors/503.http
+	errorfile 504 /etc/haproxy/errors/504.http
+**frontend nameOfFrontEnd**
+        **bind ip_address_of_proxy_server:port_to_forward ssl crt /path/to/.pem/file**
+        **default_backend nameOfBackend**
+        **option forwardfor**
+**backend nameOfBackend**
+        **balance roundrobin**
+        **server  hostnameOfServer1   ip_of_server1:port check**
+        **server  hostnameOfServer2   ip_of_server2:port check**
+**listen stats**
+        **bind ip_address_of_proxy_server:port_to_forward ssl crt /path/to/.pem/file**
+        **stats enable                    # enable statistics reports  **
+        **stats hide-version              # Hide the version of HAProxy**
+        **stats refresh 30s               # HAProxy refresh time**
+        **stats show-node                 # Shows the hostname of the node**
+        **stats auth haadmin:C0mpl3xP@ssw0rd!     # Enforce Basic authentication for Stats page**
+        **stats uri /stats                # Statistics URL**
+```
 
 ## Adding VRRP to HAProxy Servers for Redundancy:
  - 
