@@ -55,7 +55,7 @@ network:
  - HAProxy comes prebaked in Ubuntu 20.04, but we will still need to install and configure it. Before I did that, I generated the .key, .csr, .crt, and .pem files needed for a secure connection on ha01 and ha02:
 ```
 champuser@ubuntu:/etc/ssl/certs# sudo openssl genrsa -out /etc/ssl/certs/haproxy.key 2048
-champuser@ubuntu:/etc/ssl/certs# sudo open ssl req -new -key /etc/ssl/certs/haproxy.key -out /etc/ssl/certs/haproxy.csr
+champuser@ubuntu:/etc/ssl/certs# sudo openssl req -new -key /etc/ssl/certs/haproxy.key -out /etc/ssl/certs/haproxy.csr
 ```
 - You will need to ensure the values below are copied consistently across all devices, and unique to yourself:
 ```
