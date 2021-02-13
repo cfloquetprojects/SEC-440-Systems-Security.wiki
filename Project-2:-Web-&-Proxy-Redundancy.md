@@ -81,6 +81,12 @@ champuser@ubuntu:/etc/ssl/certs# sudo cat /etc/ssl/certs/haproxy.crt /etc/ssl/ce
  - I then copied the haproxy.pem file from the first load balancing box to the second using scp:\
 `champuser@ha1:~# sudo scp /etc/certs/haproxy.pem champuser@10.0.5.6:/home/champuser`
 
+## Installing HAProxy on HA1 & HA2:
+ - First we need to add some of the most updated repos for HA proxy using the following, keep in mind that while the hostname in the commands reflects ha01, all commands entered should be entered across both load balancing systems!
+champuser@ubuntu:~# 
+champuser@ubuntu:~#
+champuser@ubuntu:~#
+
 ## Adding VRRP to HAProxy Servers for Redundancy:
  - 
 
