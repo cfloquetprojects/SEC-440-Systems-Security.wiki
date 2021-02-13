@@ -100,12 +100,9 @@ champuser@ubuntu:~# haproxy -v
  - Now that HAProxy is installed, we need to configure the /etc/haproxy/haproxy.cfg file. Let's make a backup copy of this file to revert back to incase something goes bad with our version: \
 `champuser@ubuntu:~# cp /etc/haproxy/haproxy.cfg{,.backup}`
  - We will mainly adding three sections to the haproxy.cfg file, each serving a different purpose:\
-`frontend`
- - When using a reverse proxy to hide servers, this section defines the IP's and ports that clients will be connecting to. 
- `backend` 
- - This section defines the server (or servers) that will be fielding the requests made to the proxy server
-`listen`
- - Sort of a combination of frontend and backend, and allows us to store stats about how the proxy server is running that we can use later to see if it's working properly. 
+`frontend`: When using a reverse proxy to hide servers, this section defines the IP's and ports that clients will be connecting to. \
+`backend`: This section defines the server (or servers) that will be fielding the requests made to the proxy server. \
+`listen`: Sort of a combination of frontend and backend, and allows us to store stats about how the proxy server is running that we can use later to see if it's working properly. \
 
 
 ## Adding VRRP to HAProxy Servers for Redundancy:
