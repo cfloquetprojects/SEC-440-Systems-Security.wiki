@@ -155,7 +155,17 @@ defaults
         **stats auth haadmin:C0mpl3xP@ssw0rd!     # Enforce Basic authentication for Stats page**
         **stats uri /stats                # Statistics URL**
 ```
-
+ - After configuring and saving the haproxy.cfg file, we can verify there's no errors with the following: \ 
+`champuser@ubuntu:~# haproxy -f /etc/haproxy/haproxy.cfg -c -V`
+ - This should return that the `Configuration file is valid`, if not just correct the errors it spits out. \
+ - Finally lets start and see the status of the haproxy service, and finally allow the necessary ports through our host's ufw firewall:
+```
+champuser@ubuntu:~# sudo systemctl start haproxy
+champuser@ubuntu:~# sudo systemctl status haproxy
+champuser@ubuntu:~# ufw allow 443
+champuser@ubuntu:~# ufw allow 8443
+champuser@ubuntu:~# ufw allow 80
+```
 ## Adding VRRP to HAProxy Servers for Redundancy:
  - 
 
