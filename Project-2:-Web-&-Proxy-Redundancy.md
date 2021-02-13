@@ -75,7 +75,7 @@ champuser@ubuntu:/etc/ssl/certs# sudo openssl req -new -key /etc/ssl/certs/hapro
 champuser@ubuntu:/etc/ssl/certs# sudo openssl x509 -req -days 365 -in /etc/ssl/certs/haproxy.csr \
                     -signkey /etc/ssl/certs/haproxy.key \
                     -out /etc/ssl/certs/haproxy.crt 
-champuser@ubuntu:/etc/ssl/certs# sudo cat /etc/ssl/xip.io/xip.io.crt /etc/ssl/certs/haproxy.key \
+champuser@ubuntu:/etc/ssl/certs# sudo cat /etc/ssl/certs/haproxy.crt /etc/ssl/certs/haproxy.key \
            | sudo tee /etc/ssl/certs/haproxy.pem
 ```
  - I then copied the haproxy.pem file from the first load balancing box to the second using scp:\
