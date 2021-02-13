@@ -83,9 +83,19 @@ champuser@ubuntu:/etc/ssl/certs# sudo cat /etc/ssl/certs/haproxy.crt /etc/ssl/ce
 
 ## Installing HAProxy on HA1 & HA2:
  - First we need to add some of the most updated repos for HA proxy using the following, keep in mind that while the hostname in the commands reflects ha01, all commands entered should be entered across both load balancing systems!
-champuser@ubuntu:~# 
+```
+champuser@ubuntu:~# install software-properties-common
+champuser@ubuntu:~# add-apt-repository ppa:vbernat/haproxy-2.1 --yes
+## Now lets grab an update for our recently added repos
+champuser@ubuntu:~# apt update
+```
+ - Now to begin the installation of HAProxy on Ubuntu Linux, we can check if it's already installed with the following command: 
+```
+champuser@ubuntu:~# apt-cache policy haproxy
+# The above command should return info about HA Proxy, but also a line saying "Installed: None"
 champuser@ubuntu:~#
 champuser@ubuntu:~#
+
 
 ## Adding VRRP to HAProxy Servers for Redundancy:
  - 
