@@ -85,5 +85,15 @@ champuser@ubuntu:/etc/ssl/certs# sudo cat /etc/ssl/certs/haproxy.crt /etc/ssl/ce
  - 
 
 ## Vyos Adjusting Port Forwarding to Load Balancers:
- - Since our current config points HTTP requests to 10.0.5.100 for web requests, we need to change this to the redundant IP shared by out two load balancing servers:\
+ - Since our current config points HTTP requests to 10.0.5.100 for web requests, we need to change this to the redundant IP shared by out two load balancing servers (commands were entered to both firewalls):\
 `vyos@vyos# set nat destination rule 10 translation address 10.0.6.10`
+ - I also added new port forwarding rules to account for HTTPS traffic that may be requested:
+```
+vyos@vyos# set nat destination rule 15 description "HTTPS port forwarding to LB"
+vyos@vyos# set nat destination rule 15 destination port 443
+vyos@vyos# set nat destination rule 15 protocol tcp
+vyos@vyos# set nat destination rule 15 translation address 10.0.6.10
+```
+
+
+
