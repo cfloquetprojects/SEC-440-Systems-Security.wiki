@@ -84,17 +84,28 @@ champuser@ubuntu:/etc/ssl/certs# sudo cat /etc/ssl/certs/haproxy.crt /etc/ssl/ce
 ## Installing HAProxy on HA1 & HA2:
  - First we need to add some of the most updated repos for HA proxy using the following, keep in mind that while the hostname in the commands reflects ha01, all commands entered should be entered across both load balancing systems!
 ```
-champuser@ubuntu:~# install software-properties-common
-champuser@ubuntu:~# add-apt-repository ppa:vbernat/haproxy-2.1 --yes
+champuser@ubuntu:~# sudo install software-properties-common
+champuser@ubuntu:~# sudo add-apt-repository ppa:vbernat/haproxy-2.1 --yes
 ## Now lets grab an update for our recently added repos
-champuser@ubuntu:~# apt update
+champuser@ubuntu:~# sudo apt update
 ```
  - Now to begin the installation of HAProxy on Ubuntu Linux, we can check if it's already installed with the following command: 
 ```
 champuser@ubuntu:~# apt-cache policy haproxy
 # The above command should return info about HA Proxy, but also a line saying "Installed: None"
-champuser@ubuntu:~#
-champuser@ubuntu:~#
+champuser@ubuntu:~# sudo apt install haproxy
+# to check the version of haproxy installed, issue the following command:
+champuser@ubuntu:~# haproxy -v
+```
+ - Now that HAProxy is installed, we need to configure the /etc/haproxy/haproxy.cfg file. Let's make a backup copy of this file to revert back to incase something goes bad with our version: \
+`champuser@ubuntu:~# cp /etc/haproxy/haproxy.cfg{,.backup}`
+ - We will mainly adding three sections to the haproxy.cfg file, each serving a different purpose:\
+`frontend`
+ - When using a reverse proxy to hide servers, this section defines the IP's and ports that clients will be connecting to. 
+ `backend` 
+ - This section defines the server (or servers) that will be fielding the requests made to the proxy server
+`listen`
+ - Sort of a combination of frontend and backend, and allows us to store stats about how the proxy server is running that we can use later to see if it's working properly. 
 
 
 ## Adding VRRP to HAProxy Servers for Redundancy:
