@@ -155,6 +155,7 @@ defaults
         **stats auth haadmin:C0mpl3xP@ssw0rd!     # Enforce Basic authentication for Stats page**
         **stats uri /stats                # Statistics URL**
 ```
+ - It's important to remember that the IP addresses following the bind above should be the shared virtual IP in a load balancing situation, which is what this lab aims to provide. 
  - After configuring and saving the haproxy.cfg file, we can verify there's no errors with the following: \ 
 `champuser@ubuntu:~# haproxy -f /etc/haproxy/haproxy.cfg -c -V`
  - This should return that the `Configuration file is valid`, if not just correct the errors it spits out. \
@@ -165,6 +166,8 @@ champuser@ubuntu:~# sudo systemctl status haproxy
 champuser@ubuntu:~# ufw allow 443
 champuser@ubuntu:~# ufw allow 8443
 champuser@ubuntu:~# ufw allow 80
+champuser@ubuntu:~# ufw enable
+champuser@ubuntu:~# ufw status
 ```
 ## Adding VRRP to HAProxy Servers for Redundancy:
  - 
