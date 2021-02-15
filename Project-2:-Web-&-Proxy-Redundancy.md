@@ -175,10 +175,34 @@ champuser@ubuntu:~# ufw status
  - I've already gone over the process for setting up static IPs in Ubuntu using Netplan, so this is assuming you've got a working internet connection for your Ubuntu box. 
  - First lets make sure we've got all the latest packages to configure KeepAliveD: \ 
 `champuser@ha1:~# sudo apt-get update`
+ - Now for the actual installation of keepalived: \
+`champuser@ha1:~# sudo apt-get keepalived`
+ - Now we will need to write/configure a .conf file for keepalived within /etc/keepalived. A quick note is that my .conf file did not appear even after several installs, so I just wrote out the following and then copied this from ha1 to ha2 with minor adjustments: \ 
+`champuser@ha1:~# vi /etc/keepalived/keepalived.conf`
+```
+global_defs {
+   smtp_server localhost
+   smtp_connect_timeout 30
+}
 
-champuser@ha1:~#
-champuser@ha1:~#
-
+vrrp_instance VI_1 {
+    # define whether this is the master or backup server within the config 
+    state MASTER
+    #define the name of the interface to add a virtual IP to
+    interface ens160
+    virtual_router_id 101
+    # as long as priority is higher than peer partner, this will be master
+    priority 101
+    advert_int 1
+    authentication {
+        auth_type PASS
+        auth_pass passwordForAuthentication
+    }
+    virtual_ipaddress {
+        XX.XX.XX.XX 
+    }
+}
+```
 ## Vyos Adjusting Port Forwarding to Load Balancers:
  - Since our current config points HTTP requests to 10.0.5.100 for web requests, we need to change this to the redundant IP shared by out two load balancing servers (commands were entered to both firewalls):\
 `vyos@vyos# set nat destination rule 10 translation address 10.0.6.10`
