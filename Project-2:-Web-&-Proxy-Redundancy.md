@@ -221,7 +221,8 @@ vyos@vyos# set nat destination rule 15 protocol tcp
 vyos@vyos# set nat destination rule 15 translation address 10.0.6.10
 ```
 
-## Config Web01 and Web02 to field HTTPS requests:
+## Config Web01 and Web02 to field HTTPS requests: 
+ - While the hostname is web02, I repeated these commands on web01 as well.
  - First things first, after networking our Web02 box and disabling root login, we need to install Apache:
 ```
 [champuser@web02]# sudo yum -y install httpd
