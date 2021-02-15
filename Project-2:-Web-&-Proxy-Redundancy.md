@@ -204,6 +204,12 @@ vrrp_instance VI_1 {
     }
 }
 ```
+ - Finally we can start the keepalived service, and see it communicate with the MASTER/BACKUP peer:
+```
+champuser@ha1:~# systemctl enable keepalived
+champuser@ha1:~# systemctl start keepalived
+champuser@ha1:~# systemctl status keepalived
+```
 ## Vyos Adjusting Port Forwarding to Load Balancers:
  - Since our current config points HTTP requests to 10.0.5.100 for web requests, we need to change this to the redundant IP shared by out two load balancing servers (commands were entered to both firewalls):\
 `vyos@vyos# set nat destination rule 10 translation address 10.0.6.10`
