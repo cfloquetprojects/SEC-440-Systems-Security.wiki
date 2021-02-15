@@ -186,12 +186,13 @@ global_defs {
 }
 
 vrrp_instance VI_1 {
-    # define whether this is the master or backup server within the config 
+    # define whether this is the MASTER or SLAVE server within the config 
     state MASTER
     #define the name of the interface to add a virtual IP to
     interface ens160
     virtual_router_id 101
     # as long as priority is higher than peer partner, this will be master
+    # in my case I chose 200 as the MASTER and 100 as the SLAVE
     priority 101
     advert_int 1
     authentication {
