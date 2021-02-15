@@ -169,8 +169,15 @@ champuser@ubuntu:~# ufw allow 80
 champuser@ubuntu:~# ufw enable
 champuser@ubuntu:~# ufw status
 ```
-## Adding VRRP to HAProxy Servers for Redundancy:
- - 
+## Adding KeepAliveD to HAProxy Servers for Redundancy:
+ - ![Helpful Image Displaying VRRP for Web Servers](https://tecadmin.net/wp-content/uploads/2013/03/keepalived-vrrp-network.png)
+ - I found the image above very helpful in terms of displaying what we are actually trying to do, which is provide high availability using a pool of proxy servers to a pool of web servers. 
+ - I've already gone over the process for setting up static IPs in Ubuntu using Netplan, so this is assuming you've got a working internet connection for your Ubuntu box. 
+ - First lets make sure we've got all the latest packages to configure KeepAliveD: \ 
+`champuser@ha1:~# sudo apt-get update`
+
+champuser@ha1:~#
+champuser@ha1:~#
 
 ## Vyos Adjusting Port Forwarding to Load Balancers:
  - Since our current config points HTTP requests to 10.0.5.100 for web requests, we need to change this to the redundant IP shared by out two load balancing servers (commands were entered to both firewalls):\
