@@ -140,6 +140,7 @@ defaults
 	errorfile 504 /etc/haproxy/errors/504.http
 **frontend nameOfFrontEnd**
         **bind ip_address_of_proxy_server:port_to_forward ssl crt /path/to/.pem/file**
+        **bind ip_address_of_proxy_server:port_to_forward** # This was used to forward HTTP
         **default_backend nameOfBackend**
         **option forwardfor**
 **backend nameOfBackend**
