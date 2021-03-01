@@ -55,6 +55,3 @@ Right-click “Disk 1” and select “Initialize Disk” with an MBR
 Right-click the unallocated space and select “New Simple Volume”
 Follow the wizard and choose “B” as the drive letter, “NFTS” as the file system, and “Backup” as the “Volume label”
 ```
-
-## Malware Prep on attacker01 Box:
- - While there is a good deal of prep work to do on 
