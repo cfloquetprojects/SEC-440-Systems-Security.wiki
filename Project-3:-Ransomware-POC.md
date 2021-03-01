@@ -40,4 +40,27 @@ Password: SEC440Labs!
 [actor@web02]$ sudo yum -y install zip
 [actor@web02]$ zip -r trojan.zip malware/
 ```
+ - Now that we have our zipped malware, this is ready to be deployed on any single target host, and when it is finished it will send both the folders that were encrypted as well as the symmetric key that we can use to decrypt them once they pay us the ransom. 
+
+## Decrypting Files on Target System
+ - So we've gotten our ransom payment in the form of Tom Brady jerseys, and we are ready to let the victim get back to work. 
+ - All we need to do is first decrypt the symmetric key we used to encrypt their files using our own private key (as well as the password we set earlier) and then combine that key with the list of folders that we encrypted on the target system and the decrypt.ps1 script. \
+`[actor@web02]$ sudo gpg -d -r emailOfUser secretKeyToDecrypt.txt.gpg > secretkeytodecrypt.txt`
+ - We are making a folder called ‘decrypt’ that we can zip and send to the victim \
+```
+[actor@web02]$ mkdir decrypt
+[actor@web02]$ mv secretkeytodecrypt.txt decrypt/
+[actor@web02]$ mv encryptedFolders.txt decrypt/
+```
+- In our test scenario, we have already written and stored our decrypt.ps1 script in decrypt/ folder. 
+```
+[actor@web02]$ ls decrypt/
+encryptedfiles.txt
+Secretkeytodecrypt.txt
+Decrypt.ps1
+[actor@web02]$ zip -r decryptYourFiles.zip decrypt\
+```
+- All that is left is to send that zipped folder to the victim, have the victim extract and then simply run the ps1 script in the same manner they did before and all of their files will be restored with the original .gpg files completely removed from the system. 
+
+
 
