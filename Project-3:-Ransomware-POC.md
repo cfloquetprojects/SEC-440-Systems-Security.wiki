@@ -34,4 +34,10 @@ Password: SEC440Labs!
 [actor@web02]$ chmod 700 .ssh
 [actor@web02]$ chmod 644 .ssh/authorized_keys
 ```
+ - I am using the very simple ‘zip’ function in Linux to compress our keys and powershell file into something that’s much smaller. 
+```
+# If not already installed, install zip using the command below
+[actor@web02]$ sudo yum -y install zip
+[actor@web02]$ zip -r trojan.zip malware/
+```
 
