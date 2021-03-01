@@ -41,7 +41,20 @@ Right click “Turn on Script Execution” and choose “Edit”
 Change the setting to “Enabled” and select “Allow all scripts” from the dropdown
 Click “Apply”
 ```
-
+## Leveraging Client-Backup.ps1 to store user files on separate physical disk before taking offline.  
+ - Copies all files from all existing user's directories over to B:\ before offlining that disk to prevent unauthorized access or unnecessary file exposure. 
+ - For the purposes of this assignment, we simply added a physical disk to our Win10 victim box on VMWare Workstation, but in a production environment it's advised to use a completely separate physical disk when trying to thwart more advanced ransomware proliferation techniques on a local device. 
+ - We formatted the external disk as a simple backup disk by doing the following on our victim01 host:
+### Formatting and preparing a local HDD for backups:
+```
+Open “Administrative Tools” and then select “Computer Management”
+From there, select the “Disk Management” snap-in from the “Storage” menu
+Verify that “Disk 1” is present and unused
+Right-click “Disk 1” and select “Online”
+Right-click “Disk 1” and select “Initialize Disk” with an MBR
+Right-click the unallocated space and select “New Simple Volume”
+Follow the wizard and choose “B” as the drive letter, “NFTS” as the file system, and “Backup” as the “Volume label”
+```
 
 ## Malware Prep on attacker01 Box:
  - While there is a good deal of prep work to do on 
