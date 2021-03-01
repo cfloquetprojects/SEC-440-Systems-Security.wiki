@@ -1,0 +1,8 @@
+## Reflection:
+ - What an amazing project. This was intensely difficult for me at times and at times seemed almost too simple, but in the end it was tremendously satisfying to be able to carve out a working deliverable. 
+ - I spent a good portion of my time working on the Ransomware POC, which ended up being almost 200 lines of powershell code, which is by far the most I've written for a class project. 
+ - I feel like I have a much better handling on PKI, Powershell, and being able to interact with the host OS and file system using powershell, which is a very powerful toolset to have in security.  
+ - In retrospect I think Bronson and I both knew that taking on Windows as a ransomware target would be significantly more difficult than Linux, but we both wanted to do it because we wanted to learn more and take on a challenge. 
+ - I can't remember a project that was more interesting and time-consuming than this one, there were just so many different moving parts to this program, and variables that may change just based off one mistake. It was very difficult at times finding non-interactive ways of doing things, to avoid any user prompts with the ransomware. 
+ - Ultimately automation will be a huge part of future security efforts, so any project that combines automation & scripting with a relevant and real threat like ransomware is a home run in my book. 
+ - Lastly I really enjoyed working with a partner that cares about learning this technology just as much as I do, and unlike previous team projects I've had in CNCS, I think this was a great case study in very strong/even contributions from both team members. 
