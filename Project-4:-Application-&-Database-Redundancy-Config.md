@@ -9,3 +9,17 @@
 cfloquet@u1:~$ sudo apt-get update
 cfloquet@u1:~$ sudo apt-get install keepalived
 ```
+ - I won't be going into the specific lines to configure for each host, as I've covered this in previous documentation. I did however upload the 'keepalived.conf.template' file to my code section of this wiki, and you are welcome to download & replace the sections surrounded in asterixis with the values specific to your environment.  
+ - We are able to test this arrangement by first enabling, starting and viewing the status of keepalived. 
+ - The highest priority host (in my case u1) should always be the master whenever it is online, and failover to u2 (second highest priority) when/if it should go offline. 
+
+## Installing MariaDB on Ubuntu Hosts:
+ - MariaDB will allow us to store important data and files within a MySQL database for our WordPress web application, so we will install it across all three of our Ubuntu servers. 
+```
+cfloquet@u1:~$ sudo apt-get update
+cfloquet@u1:~$ sudo apt install mariadb-server
+cfloquet@u1:~$ sudo mysql_secure_installation
+```
+- MariaDB provides a very simple installation process, with it initially asking if there's already a root password for the MySQL server that we have set, and since there isn't we can hit 'N':
+ - Once you enter & confirm the root password you will use to access the database locally, you should be able to proceed hitting yes as default for the remainder of the questions. 
+- Now that we have MariaDB installed, 
