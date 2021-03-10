@@ -22,4 +22,9 @@ cfloquet@u1:~$ sudo mysql_secure_installation
 ```
 - MariaDB provides a very simple installation process, with it initially asking if there's already a root password for the MySQL server that we have set, and since there isn't we can hit 'N':
  - Once you enter & confirm the root password you will use to access the database locally, you should be able to proceed hitting yes as default for the remainder of the questions. 
-- Now that we have MariaDB installed, 
+- Now that we have MariaDB installed, we can create the database we will use for wordpress, as well as user we will use for remote access to the database from the web servers. 
+```
+cfloquet@u1:~$ 
+cfloquet@u1:~$ 
+cfloquet@u1:~$ 
+```
