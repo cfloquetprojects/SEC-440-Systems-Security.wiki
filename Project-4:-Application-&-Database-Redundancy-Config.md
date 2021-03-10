@@ -24,7 +24,14 @@ cfloquet@u1:~$ sudo mysql_secure_installation
  - Once you enter & confirm the root password you will use to access the database locally, you should be able to proceed hitting yes as default for the remainder of the questions. 
 - Now that we have MariaDB installed, we can create the database we will use for wordpress, as well as user we will use for remote access to the database from the web servers. 
 ```
-cfloquet@u1:~$ 
-cfloquet@u1:~$ 
-cfloquet@u1:~$ 
+cfloquet@u1:~$ mysql -u root -p
+mysql> CREATE DATABASE wordpress;
+## We are creating users which will be used for remotely access the database
+mysql> CREATE USER 'cfloquet'@'PRIMARY WEB SERVER IP';
+mysql> CREATE USER 'cfloquet'@'SECONDARY WEB SERVER IP';
+# We are now granting perms on our created database to the users we just created
+mysql> GRANT ALL PRIVILEGES ON wordpress.* to 'cfloquet'@'10.0.5.100' IDENTIFIED BY 'chooseAStrongPW';
+mysql> GRANT ALL PRIVILEGES ON wordpress.* to 'cfloquet'@'10.0.5.101' IDENTIFIED BY 'chooseAStrongPW';
+mysql> FLUSH PRIVILEGES;
+mysql> quit
 ```
