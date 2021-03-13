@@ -52,17 +52,40 @@ cfloquet@u1:~$ firewall-cmd --list-all
 ```
 
 ## Installing LAMP Stack and Testing Remote Access to CentOS Database Pool:
+ - First we need to grab a package update and install apache2 before allowing it through our UFW. 
 ```
-cfloquet@db01:~# 
-cfloquet@db01:~# 
-cfloquet@db01:~# 
-
+cfloquet@db01:~# sudo apt update
+cfloquet@db01:~# sudo apt install apache2
+cfloquet@db01:~# sudo ufw enable
+cfloquet@db01:~# sudo ufw allow in "Apache Full"
+cfloquet@db01:~# sudo ufw status
+```
+- Now we need to install PHP to allow for our wordpress website to work
+```
+cfloquet@db01:~# sudo apt install php libapache2-mod-php php-mysql
+```
+ - Lastly we need to make a minor chance to the mods-enabled file within apache2, by moving index.php to the front of the Directory Index.
+```
+cfloquet@db01:~# sudo nano /etc/apache2/mods-enabled/dir.conf
+<IfModule mod_dir.c>
+    DirectoryIndex index.php index.cgi index.pl index.xhtml index.htm
+</IfModule>
+cfloquet@db01:~# systemctl restart apache2
+```
+ - We should now be able to test our web server by viewing the Apache2 test page from a web browser. 
+ - Since we will be using a remote database, we only need to install mysql-client on this box:
+```
+cfloquet@db01:~# sudo apt -y install mysql-client
+```
+ - Now we should be able to test the remote connection to the database using the credentials we assigned earlier. 
+```
 #    mysql -u *username* -p -h *virtualSharedIP*
 cfloquet@web01:~$ mysql -u cfloquet -p -h 10.0.6.55
 Welcome to the MariaDB monitor
 MariaDB [(none)]>
 ```
-## Installing Wordpress onto Web Servers:
+
+## Installing Wordpress onto Ubuntu Web Servers:
 
 
 
