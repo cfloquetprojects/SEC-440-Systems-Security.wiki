@@ -13,11 +13,11 @@ cfloquet@u1:~$ sudo apt-get install keepalived
  - We are able to test this arrangement by first enabling, starting and viewing the status of keepalived. 
  - The highest priority host (in my case u1) should always be the master whenever it is online, and failover to u2 (second highest priority) when/if it should go offline. 
 
-## Installing MariaDB on Ubuntu Hosts:
+## Installing MariaDB on CentOS Hosts:
  - MariaDB will allow us to store important data and files within a MySQL database for our WordPress web application, so we will install it across all three of our Ubuntu servers. 
 ```
-cfloquet@u1:~$ sudo apt-get update
-cfloquet@u1:~$ sudo apt -y install mariadb-server
+cfloquet@u1:~$ sudo yum update
+cfloquet@u1:~$ sudo yum -y install mariadb-server
 cfloquet@u1:~$ sudo mysql_secure_installation
 ```
 - MariaDB provides a very simple installation process, with it initially asking if there's already a root password for the MySQL server that we have set, and since there isn't we can hit 'N':
@@ -44,36 +44,15 @@ bind-address = shared_virtual_db_server_ip
 ```
  - Lastly, lets enable our UFW (uncomplicated firewall) and allow the specific port we need for MySQL (3306/tcp) through. 
 ```
-cfloquet@u1:~$ ufw enable
-cfloquet@u1:~$ ufw allow 3306/tcp
-cfloquet@u1:~$ ufw status
-cfloquet@u1:~$ systemctl restart mysqld
+cfloquet@u1:~$ systemctl enable firewalld
+cfloquet@u1:~$ systemctl start firewalld
+cfloquet@u1:~$ firewall-cmd --add-port=3306/tcp --permanent
+cfloquet@u1:~$ firewall-cmd --reload
+cfloquet@u1:~$ firewall-cmd --list-all
 ```
 
 ## Installing LAMP Stack and Testing Remote Access to Database Pool:
- - To install Wordpress on CentOS 7, we need to combine a variety of different software into what's called a LAMP (Linux, Apache, MySQL, and PHP) Stack which each provide a very critical service. 
- - First things first, lets get the most recent Remi repository, as well as yum-utils to assist us in installation:
-```
-cfloquet@web01:~$ sudo yum -y install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
-cfloquet@web01:~$ sudo yum -y install yum-utils
-cfloquet@web01:~$ sudo yum-config-manager --disable remi-php54
-cfloquet@web01:~$ sudo yum-config-manager --enable remi-php73
-```
- - Now that we have the requisite repositories added, we can install the LAMP stack:
-```
-cfloquet@web01:~$ sudo yum -y install httpd mariadb mariadb-server php php-common php-mysql php-gd php-xml php-mbstring php-mcrypt
-```
- - After that is finished installing, we can enable & start mariadb and proceed with that installation:
-```
-cfloquet@web01:~$ systemctl enable mariadb
-cfloquet@web01:~$ systemctl enable httpd
-cfloquet@web01:~$ systemctl start mariadb
-cfloquet@web01:~$ mysql_secure_installation
-```
- - You will be prompted to set a root password, since we have not setup one yet you should take this opportunity to do so. After this just respond with Y to the rest of the prompts. 
- - Now that you have set up MariaDB, we can test our credentials for remote access to our db servers:
- - NOTE: You will not be able to connect if you are using a different username and IP than what we defined/allowed within the MySQL commands we issued earlier. 
-```
+
 #    mysql -u *username* -p -h *virtualSharedIP*
 cfloquet@web01:~$ mysql -u cfloquet -p -h 10.0.6.55
 Welcome to the MariaDB monitor
