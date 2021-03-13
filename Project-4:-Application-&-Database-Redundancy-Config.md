@@ -17,7 +17,7 @@ cfloquet@u1:~$ sudo apt-get install keepalived
  - MariaDB will allow us to store important data and files within a MySQL database for our WordPress web application, so we will install it across all three of our Ubuntu servers. 
 ```
 cfloquet@u1:~$ sudo apt-get update
-cfloquet@u1:~$ sudo apt install mariadb-server
+cfloquet@u1:~$ sudo apt -y install mariadb-server
 cfloquet@u1:~$ sudo mysql_secure_installation
 ```
 - MariaDB provides a very simple installation process, with it initially asking if there's already a root password for the MySQL server that we have set, and since there isn't we can hit 'N':
