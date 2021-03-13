@@ -37,7 +37,18 @@ mysql> quit
 ```
 - Now that we have our initial wordpress database setup, we need to allow for the web servers to connect via our IP by specifying the `bind-address` within /etc/mysql/mariadb.conf.d/50-server.conf: \
 ```
+cfloquet@u1:~$ nano /etc/mysql/mariadb.conf.d/50-server.conf
 [mysqld]
  . . . 
 bind-address = db_server_ip
 ```
+ - Lastly, lets enable our UFW (uncomplicated firewall) and allow the specific port we need for MySQL (3306/tcp) through. 
+```
+cfloquet@u1:~$ ufw enable
+cfloquet@u1:~$ ufw allow 3306/tcp
+cfloquet@u1:~$ ufw status
+```
+
+## Installing Wordpress on Web Servers:
+
+
