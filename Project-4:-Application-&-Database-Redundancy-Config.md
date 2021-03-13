@@ -40,7 +40,7 @@ mysql> quit
 cfloquet@u1:~$ nano /etc/mysql/mariadb.conf.d/50-server.conf
 [mysqld]
  . . . 
-bind-address = db_server_ip
+bind-address = shared_virtual_db_server_ip
 ```
  - Lastly, lets enable our UFW (uncomplicated firewall) and allow the specific port we need for MySQL (3306/tcp) through. 
 ```
