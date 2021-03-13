@@ -35,3 +35,9 @@ mysql> GRANT ALL PRIVILEGES ON wordpress.* to 'cfloquet'@'10.0.5.101' IDENTIFIED
 mysql> FLUSH PRIVILEGES;
 mysql> quit
 ```
+- Now that we have our initial wordpress database setup, we need to allow for the web servers to connect via our IP by specifying the `bind-address` within /etc/mysql/mariadb.conf.d/50-server.conf: \
+```
+[mysqld]
+ . . . 
+bind-address = db_server_ip
+```
