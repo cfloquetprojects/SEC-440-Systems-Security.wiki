@@ -49,32 +49,36 @@ cfloquet@u1:~$ ufw allow 3306/tcp
 cfloquet@u1:~$ ufw status
 ```
 
-## Installing Wordpress on Web Servers:
+## Installing LAMP Stack and Testing Remote Access to Database Pool:
  - To install Wordpress on CentOS 7, we need to combine a variety of different software into what's called a LAMP (Linux, Apache, MySQL, and PHP) Stack which each provide a very critical service. 
  - First things first, lets get the most recent Remi repository, as well as yum-utils to assist us in installation:
 ```
-cfloquet@u1:~$ sudo yum -y install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
-cfloquet@u1:~$ sudo yum -y install yum-utils
-cfloquet@u1:~$ sudo yum-config-manager --disable remi-php54
-cfloquet@u1:~$ sudo yum-config-manager --enable remi-php73
+cfloquet@web01:~$ sudo yum -y install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
+cfloquet@web01:~$ sudo yum -y install yum-utils
+cfloquet@web01:~$ sudo yum-config-manager --disable remi-php54
+cfloquet@web01:~$ sudo yum-config-manager --enable remi-php73
 ```
  - Now that we have the requisite repositories added, we can install the LAMP stack:
 ```
-cfloquet@u1:~$ sudo yum -y install httpd mariadb mariadb-server php php-common php-mysql php-gd php-xml php-mbstring php-mcrypt
+cfloquet@web01:~$ sudo yum -y install httpd mariadb mariadb-server php php-common php-mysql php-gd php-xml php-mbstring php-mcrypt
 ```
  - After that is finished installing, we can enable & start mariadb and proceed with that installation:
 ```
-cfloquet@u1:~$ systemctl enable mariadb
-cfloquet@u1:~$ systemctl enable httpd
-cfloquet@u1:~$ systemctl start mariadb
-cfloquet@u1:~$ mysql_secure_installation
+cfloquet@web01:~$ systemctl enable mariadb
+cfloquet@web01:~$ systemctl enable httpd
+cfloquet@web01:~$ systemctl start mariadb
+cfloquet@web01:~$ mysql_secure_installation
 ```
  - You will be prompted to set a root password, since we have not setup one yet you should take this opportunity to do so. After this just respond with Y to the rest of the prompts. 
  - Now that you have set up MariaDB, we can test our credentials for remote access to our db servers:
  - NOTE: You will not be able to connect if you are using a different username and IP than what we defined/allowed within the MySQL commands we issued earlier. 
 ```
 #    mysql -u *username* -p -h *virtualSharedIP*
-cfloquet@u1:~$ mysql -u cfloquet -p -h 10.0.6.55
+cfloquet@web01:~$ mysql -u cfloquet -p -h 10.0.6.55
 Welcome to the MariaDB monitor
 MariaDB [(none)]>
 ```
+## Installing Wordpress onto Web Servers:
+
+
+
