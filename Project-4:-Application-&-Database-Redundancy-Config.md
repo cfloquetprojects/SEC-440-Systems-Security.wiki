@@ -51,7 +51,11 @@ cfloquet@u1:~$ firewall-cmd --reload
 cfloquet@u1:~$ firewall-cmd --list-all
 ```
 
-## Installing LAMP Stack and Testing Remote Access to Database Pool:
+## Installing LAMP Stack and Testing Remote Access to CentOS Database Pool:
+```
+cfloquet@db01:~# 
+cfloquet@db01:~# 
+cfloquet@db01:~# 
 
 #    mysql -u *username* -p -h *virtualSharedIP*
 cfloquet@web01:~$ mysql -u cfloquet -p -h 10.0.6.55
