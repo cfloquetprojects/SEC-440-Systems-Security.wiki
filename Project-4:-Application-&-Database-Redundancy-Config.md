@@ -50,5 +50,11 @@ cfloquet@u1:~$ ufw status
 ```
 
 ## Installing Wordpress on Web Servers:
-
-
+ - To install Wordpress on CentOS 7, we need to combine a variety of different software into what's called a LAMP (Linux, Apache, MariaDB, and PHP) Stack which each provide a very critical service. 
+ - First things first, lets get the most recent Remi repository, as well as yum-utils to assist us in installation:
+```
+cfloquet@u1:~$ sudo yum -y install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
+cfloquet@u1:~$ sudo yum -y install yum-utils
+cfloquet@u1:~$ sudo yum-config-manager --disable remi-php54
+cfloquet@u1:~$ sudo yum-config-manager --enable remi-php73
+```
