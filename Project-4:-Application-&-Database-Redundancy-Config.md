@@ -47,6 +47,7 @@ bind-address = shared_virtual_db_server_ip
 cfloquet@u1:~$ ufw enable
 cfloquet@u1:~$ ufw allow 3306/tcp
 cfloquet@u1:~$ ufw status
+cfloquet@u1:~$ systemctl restart mysqld
 ```
 
 ## Installing LAMP Stack and Testing Remote Access to Database Pool:
