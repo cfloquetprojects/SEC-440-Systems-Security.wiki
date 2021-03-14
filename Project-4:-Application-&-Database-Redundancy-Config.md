@@ -89,28 +89,39 @@ MariaDB [(none)]>
  - Let's head over to our /tmp directory and grab the latest wordpress file. 
 ```
 cfloquet@db01:~# cd /tmp && sudo wget https://wordpress.org/latest.tar.gz
-cfloquet@db01:~# sudo tar -xvf latest.tar.gz
 ```
  - Now we can copy over the downloaded wordpress file over to our html folder, and apply some permissions:
 ```
-cfloquet@db01:~# cp -R wordpress /var/www/html/
-cfloquet@db01:~# sudo chown -R www-data:www-data /var/www/html/wordpress/
-cfloquet@db01:~# sudo chmod -R 755 /var/www/html/wordpress/
+cfloquet@db01:~# cd /var/www/ && sudo tar -xvf latest.tar.gz 
+cfloquet@db01:~# rm -rf html/
+cfloquet@db01:~# mv wordpress html
+cfloquet@db01:~# sudo chown -R www-data:www-data /var/www/html
+cfloquet@db01:~# sudo chmod -R 755 /var/www/html
 ```
  - Let's make a copy of the sample config that wordpress gives us and name it wp-config.php
  - This will be the file where we specify our credentials for our remote database. 
 ```
-cfloquet@db01:~#
+cfloquet@db01:~# cp /var/www/html/wp-config-sample.php /var/www/html/wp-config.php
+... 
+/** The name of the database for WordPress */
+define('DB_NAME', 'nameOfDatabase');
+/** MySQL database username */
+define('DB_USER', 'nameofRemoteWPuser');
+/** MySQL database password */
+define('DB_PASSWORD', 'password');
+/** MySQL hostname */
+define('DB_HOST', 'db_server_ip');
+...
 cfloquet@db01:~#
 ```
   - Now we should also make and set permissions for an uploads folder for our website content:
 ```
-cfloquet@db01:~# mkdir /var/www/html/wordpress/wp-content/uploads
-cfloquet@db01:~# chown -R www-data:www-data /var/www/html/wordpress/wp-content/uploads/
+cfloquet@db01:~# mkdir /var/www/html/wp-content/uploads
+cfloquet@db01:~# chown -R www-data:www-data /var/www/html/wp-content/uploads/
 ```
  - Lastly we need to create a file at /etc/apache2/sites-available/wordpress.conf to lay out where our folder and files for wordpress are stored. 
 ```
-# in our example this path was /var/www/html/wordpress
+# in our example this path was /var/www/html
 Alias /blog /path/to/wordpress
 <Directory /path/to/wordpress>
     Options FollowSymLinks
