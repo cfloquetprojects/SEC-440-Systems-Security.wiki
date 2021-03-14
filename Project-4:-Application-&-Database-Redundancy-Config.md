@@ -88,7 +88,7 @@ MariaDB [(none)]>
 ## Installing Wordpress onto Ubuntu Web Servers:
  - Let's head over to our /tmp directory and grab the latest wordpress file. 
 ```
-cfloquet@db01:~# sudo cd /tmp && wget https://wordpress.org/latest.tar.gz
+cfloquet@db01:~# cd /tmp && sudo wget https://wordpress.org/latest.tar.gz
 cfloquet@db01:~# sudo tar -xvf latest.tar.gz
 ```
  - Now we can copy over the downloaded wordpress file over to our html folder, and apply some permissions:
