@@ -120,7 +120,7 @@ Alias /blog /path/to/wordpress
 </Directory>
 ```
  - Our final step is editing the 000-default.conf file to switch the "DocumentRoot" to your wordpress folder
-
+`cfloquet@db01:~# systemctl restart apache2`
 ### 
 
 
