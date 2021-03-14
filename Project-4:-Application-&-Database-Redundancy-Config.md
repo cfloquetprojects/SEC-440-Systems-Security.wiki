@@ -22,6 +22,8 @@ cfloquet@u1:~$ sudo systemctl start keepalived
 ```
 cfloquet@u1:~$ sudo yum update
 cfloquet@u1:~$ sudo yum -y install mariadb-server
+cfloquet@u1:~$ sudo systemctl enable mariadb
+cfloquet@u1:~$ sudo systemctl start mariadb
 cfloquet@u1:~$ sudo mysql_secure_installation
 ```
 - MariaDB provides a very simple installation process, with it initially asking if there's already a root password for the MySQL server that we have set, and since there isn't we can hit 'N':
