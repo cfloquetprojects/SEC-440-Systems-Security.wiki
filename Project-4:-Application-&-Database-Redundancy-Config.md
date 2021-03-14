@@ -102,6 +102,7 @@ cfloquet@db01:~# sudo chmod -R 755 /var/www/html
  - This will be the file where we specify our credentials for our remote database. 
 ```
 cfloquet@db01:~# cp /var/www/html/wp-config-sample.php /var/www/html/wp-config.php
+cfloquet@db01:~# nano /var/www/html/wp-config.php
 ... 
 /** The name of the database for WordPress */
 define('DB_NAME', 'nameOfDatabase');
@@ -112,7 +113,6 @@ define('DB_PASSWORD', 'password');
 /** MySQL hostname */
 define('DB_HOST', 'db_server_ip');
 ...
-cfloquet@db01:~#
 ```
   - Now we should also make and set permissions for an uploads folder for our website content:
 ```
