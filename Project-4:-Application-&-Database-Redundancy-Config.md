@@ -54,15 +54,15 @@ cfloquet@u1:~$ firewall-cmd --list-all
 ## Installing LAMP Stack and Testing Remote Access to CentOS Database Pool:
  - First we need to grab a package update and install apache2 before allowing it through our UFW. 
 ```
-cfloquet@db01:~# sudo apt update
-cfloquet@db01:~# sudo apt install apache2
+cfloquet@db01:~# sudo apt -y update
+cfloquet@db01:~# sudo apt -y install apache2
 cfloquet@db01:~# sudo ufw enable
 cfloquet@db01:~# sudo ufw allow in "Apache Full"
 cfloquet@db01:~# sudo ufw status
 ```
 - Now we need to install PHP to allow for our wordpress website to work
 ```
-cfloquet@db01:~# sudo apt install php libapache2-mod-php php-mysql
+cfloquet@db01:~# sudo apt -y install php libapache2-mod-php php-mysql
 ```
  - Lastly we need to make a minor chance to the mods-enabled file within apache2, by moving index.php to the front of the Directory Index.
 ```
