@@ -86,6 +86,44 @@ MariaDB [(none)]>
 ```
 
 ## Installing Wordpress onto Ubuntu Web Servers:
+ - Let's head over to our /tmp directory and grab the latest wordpress file. 
+```
+cfloquet@db01:~# sudo cd /tmp && wget https://wordpress.org/latest.tar.gz
+cfloquet@db01:~# sudo tar -xvf latest.tar.gz
+```
+ - Now we can copy over the downloaded wordpress file over to our html folder, and apply some permissions:
+```
+cfloquet@db01:~# cp -R wordpress /var/www/html/
+cfloquet@db01:~# sudo chown -R www-data:www-data /var/www/html/wordpress/
+cfloquet@db01:~# sudo chmod -R 755 /var/www/html/wordpress/
+```
+  - Now we should also make and set permissions for an uploads folder for our website content:
+```
+cfloquet@db01:~# mkdir /var/www/html/wordpress/wp-content/uploads
+cfloquet@db01:~# chown -R www-data:www-data /var/www/html/wordpress/wp-content/uploads/
+```
+ - Lastly we need to create a file at /etc/apache2/sites-available/wordpress.conf to lay out where our folder and files for wordpress are stored. 
+```
+# in our example this path was /var/www/html/wordpress
+Alias /blog /path/to/wordpress
+<Directory /path/to/wordpress>
+    Options FollowSymLinks
+    AllowOverride Limit Options FileInfo
+    DirectoryIndex index.php
+    Order allow,deny
+    Allow from all
+</Directory>
+<Directory /path/to/wordpress/wp-content>
+    Options FollowSymLinks
+    Order allow,deny
+    Allow from all
+</Directory>
+```
+ - Our final step is editing the 000-default.conf file to switch the "DocumentRoot" to your wordpress folder
+
+### 
+
+
 
 
 
