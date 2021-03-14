@@ -97,6 +97,12 @@ cfloquet@db01:~# cp -R wordpress /var/www/html/
 cfloquet@db01:~# sudo chown -R www-data:www-data /var/www/html/wordpress/
 cfloquet@db01:~# sudo chmod -R 755 /var/www/html/wordpress/
 ```
+ - Let's make a copy of the sample config that wordpress gives us and name it wp-config.php
+ - This will be the file where we specify our credentials for our remote database. 
+```
+cfloquet@db01:~#
+cfloquet@db01:~#
+```
   - Now we should also make and set permissions for an uploads folder for our website content:
 ```
 cfloquet@db01:~# mkdir /var/www/html/wordpress/wp-content/uploads
