@@ -92,7 +92,7 @@ cfloquet@db01:~# cd /tmp && sudo wget https://wordpress.org/latest.tar.gz
 ```
  - Now we can copy over the downloaded wordpress file over to our html folder, and apply some permissions:
 ```
-cfloquet@db01:~# cd /var/www/ && sudo tar -xvf latest.tar.gz 
+cfloquet@db01:~# cd /var/www/ && sudo tar -xvf /tmp/latest.tar.gz 
 cfloquet@db01:~# rm -rf html/
 cfloquet@db01:~# mv wordpress html
 cfloquet@db01:~# sudo chown -R www-data:www-data /var/www/html
