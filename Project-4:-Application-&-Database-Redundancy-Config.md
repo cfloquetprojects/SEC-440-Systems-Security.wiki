@@ -93,16 +93,17 @@ cfloquet@db01:~# cd /tmp && sudo wget https://wordpress.org/latest.tar.gz
  - Now we can copy over the downloaded wordpress file over to our html folder, and apply some permissions:
 ```
 cfloquet@db01:~# cd /var/www/ && sudo tar -xvf /tmp/latest.tar.gz 
-cfloquet@db01:~# rm -rf html/
-cfloquet@db01:~# mv wordpress html
-cfloquet@db01:~# sudo chown -R www-data:www-data /var/www/html
-cfloquet@db01:~# sudo chmod -R 755 /var/www/html
+cfloquet@db01:/var/www$ rm -rf html/
+cfloquet@db01:/var/www$ mv wordpress html
+cfloquet@db01:/var/www$ sudo chown -R www-data:www-data html/
+cfloquet@db01:/var/www$ sudo chmod -R 755 html/
 ```
  - Let's make a copy of the sample config that wordpress gives us and name it wp-config.php
  - This will be the file where we specify our credentials for our remote database. 
 ```
-cfloquet@db01:~# cp /var/www/html/wp-config-sample.php /var/www/html/wp-config.php
-cfloquet@db01:~# nano /var/www/html/wp-config.php
+cfloquet@db01:/var/www$ cd html
+cfloquet@db01:/var/www/html$ cp wp-config-sample.php wp-config.php
+cfloquet@db01:/var/www/html$ nano wp-config.php
 ... 
 /** The name of the database for WordPress */
 define('DB_NAME', 'nameOfDatabase');
@@ -116,8 +117,8 @@ define('DB_HOST', 'db_server_ip');
 ```
   - Now we should also make and set permissions for an uploads folder for our website content:
 ```
-cfloquet@db01:~# mkdir /var/www/html/wp-content/uploads
-cfloquet@db01:~# chown -R www-data:www-data /var/www/html/wp-content/uploads/
+cfloquet@db01:/var/www/html$ mkdir wp-content/uploads
+cfloquet@db01:/var/www/html$ chown -R www-data:www-data wp-content/uploads/
 ```
  - Lastly we need to create a file at /etc/apache2/sites-available/wordpress.conf to lay out where our folder and files for wordpress are stored. 
 ```
