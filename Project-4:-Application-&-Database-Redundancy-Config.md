@@ -201,7 +201,7 @@ cfloquet@db02:~# systemctl restart mariadb
 
 ## Installing PhpMyAdmin on DB01 and DB02:
  - We installed PHP on our Web Server hosts for wordpress, but not on our databases, which we will do now. 
- - Lets start by enabling the PHP 7.3 Remi repository:
+ - Lets start by enabling the PHP 7.3 Remi repository: \
 `cfloquet@db01:~# sudo yum-config-manager --enable remi-php73`
  - Now we can install all of the most common php modules, and test it with php-v:
 ```
