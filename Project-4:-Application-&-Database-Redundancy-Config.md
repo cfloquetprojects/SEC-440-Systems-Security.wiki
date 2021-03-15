@@ -154,7 +154,7 @@ Alias /blog /path/to/wordpress
 ```
 cfloquet@db01:~# sudo nano /etc/my.cnf
 ...
-bind-address           = *reachableIPofDatabase*  # This should already be set
+bind-address           = *reachableIPofDatabase*  # This should already be set as keepalive virtual IP
 server-id              = 1   # This associates to the number of hosts you have in pool, db02 will be 2!
 log_bin                = mysql-bin
 ...
@@ -172,7 +172,7 @@ mysql> SHOW MASTER STATUS\G   # Make note of File and Position!
 ```
 cfloquet@db02:~# sudo nano /etc/my.cnf
 ...
-bind-address           = *reachableIPofSlaveDatabase*  # This should already be set
+bind-address           = *reachableIPofSlaveDatabase*  # This is the keepalived virtual IP
 server-id              = 2   # This associates to the number of hosts you have in pool, db02 will be 2!
 log_bin                = mysql-bin
 ...
@@ -193,6 +193,8 @@ mysql> FLUSH PRIVILEGES;
 mysql> exit
 cfloquet@db02:~# systemctl restart mariadb
 ```
-
+ ### Testing Replication on DB01 (Master)
+- Now that we have our replication setup, we can go into our master db and create a test database. 
+ - This database should show up almost instantaneously 
 
 
