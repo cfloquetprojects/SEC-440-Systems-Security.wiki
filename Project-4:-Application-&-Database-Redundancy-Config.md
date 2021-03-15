@@ -174,7 +174,7 @@ mysql> SHOW MASTER STATUS\G   # Make note of File and Position!
 ```
 cfloquet@db02:~# sudo nano /etc/my.cnf
 ...
-bind-address           = *reachableIPofSlaveDatabase*  # This is the keepalived virtual IP
+bind-address           = 0.0.0.0  # Since this is the backup, this will be switching around 
 server-id              = 2   # This associates to the number of hosts you have in pool, db02 will be 2!
 log_bin                = mysql-bin
 ...
@@ -197,6 +197,14 @@ cfloquet@db02:~# systemctl restart mariadb
 ```
  ### Testing Replication on DB01 (Master)
 - Now that we have our replication setup, we can go into our master db and create a test database. 
- - This database should show up almost instantaneously 
+ - This database should show up almost instantaneously after restarting the service
 
-
+## Installing PhpMyAdmin on DB01 and DB02:
+ - Since CentOS doesn't have PhpMyAdmin in it's default repository we will need to get access to the EPEL repository – the Extra Packages for Enterprise Linux.
+ - The following commands will both add that repository and update our current system, which could take a while. Remember to reflect these commands across both systems. 
+```
+cfloquet@db01:~# sudo yum install -y epel-release && yum -y update
+```
+- Now that we have everything updated, we can move onto installing PhpMyAdmin and Apache. 
+```
+cfloquet@db01:~# sudo yum install -y httpd && sudo yum install -y phpmyadmin
