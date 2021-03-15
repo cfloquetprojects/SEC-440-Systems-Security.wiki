@@ -24,3 +24,4 @@ Welcome to Charlie's SEC-440-Systems-Security wiki!
 ## Project 4: Application and Database Redundancy
 [Application and Database Redundancy Config Steps](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-4:-Application-&-Database-Redundancy-Config)
 
+[Application and Database Redundancy Reflection & Live Demo](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Application-&-Database-Redundancy-Reflection-&-Live-Demo)
