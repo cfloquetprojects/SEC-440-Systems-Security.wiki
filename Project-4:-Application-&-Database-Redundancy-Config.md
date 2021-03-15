@@ -242,9 +242,8 @@ $cfg['blowfish_secret'] = 'your-secure-password';
 cfloquet@db01:~# nano /etc/httpd/conf.d/phpmyadmin.conf
 cfloquet@db01:~# systemctl restart httpd
 ```
- - Rather than printing the entire conf file here, I've uploaded a sample of mine to the code section
-cfloquet@db01:~#
-
+ - Rather than printing the entire conf file here, I've [uploaded a sample of mine](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/blob/main/phpMyAdmin.conf.txt) to the code section
+ - After ensuring that your firewall is opened to allow for HTTP traffic, you should be greeted with the login screen where you can login as root using the password you set up earlier. 
 
 
 
