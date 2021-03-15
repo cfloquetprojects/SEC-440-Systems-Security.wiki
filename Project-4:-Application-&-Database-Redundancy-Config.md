@@ -202,10 +202,12 @@ cfloquet@db02:~# systemctl restart mariadb
 ## Installing PhpMyAdmin on DB01 and DB02:
  - We installed PHP on our Web Server hosts for wordpress, but not on our databases, which we will do now. 
  - Lets start by enabling the PHP 7.3 Remi repository:
+`cfloquet@db01:~# sudo yum-config-manager --enable remi-php73`
+ - Now we can install all of the most common php modules, and test it with php-v:
 ```
-cfloquet@db01:~#
-cfloquet@db01:~#
-cfloquet@db01:~#
+cfloquet@db01:~# sudo yum install php php-common php-opcache php-mcrypt php-cli php-gd php-curl php-mysqlnd
+cfloquet@db01:~# php -v
+```
  - Since CentOS doesn't have PhpMyAdmin in it's default repository we will need to get access to the EPEL repository – the Extra Packages for Enterprise Linux.
  - The following commands will both add that repository and update our current system, which could take a while. Remember to reflect these commands across both systems. 
 ```
