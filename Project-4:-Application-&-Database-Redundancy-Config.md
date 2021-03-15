@@ -160,5 +160,23 @@ log_bin                = mysql-bin
 ...
 cfloquet@db01:~# sudo systemctl restart mariadb
 ```
+ - Now we need to go into our MySQL database and configure a replication user for our slave host:
+```
+cfloquet@db01:~# sudo mysql -u root -p
+mysql> CREATE USER 'replicate'@'IP_ADDRESS_OF_SLAVE' IDENTIFIED BY 'strong_password';
+# MySQL Replication only works for entire hosts, not specific databases, hence the *.*
+mysql> GRANT REPLICATION SLAVE ON *.* TO 'replica'@'IP_ADDRESS_OF_SLAVE';
+mysql> SHOW MASTER STATUS\G   # Make note of File and Position!
+```
+- Now that we have written down our file and position of the db to be replicated, we can configure our slave:
+```
+cfloquet@db02:~# sudo nano /etc/my.cnf
+...
+bind-address           = *reachableIPofSlaveDatabase*  # This should already be set
+server-id              = 2   # This associates to the number of hosts you have in pool, db02 will be 2!
+log_bin                = mysql-bin
+...
+cfloquet@db02:~# sudo systemctl restart mariadb
+```
 
 
