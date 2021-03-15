@@ -205,13 +205,13 @@ cfloquet@db02:~# systemctl restart mariadb
  - The following commands will both add that repository and update our current system, which could take a while. Remember to reflect these commands across both systems. 
 ```
 cfloquet@db01:~# sudo yum install -y epel-release yum-utils && yum -y update
-cfloquet@db01:~# sudo yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm
+cfloquet@db01:~# sudo yum install -y http://rpms.remirepo.net/enterprise/remi-release-7.rpm
 ```
  - Lets start by enabling the PHP 7.3 Remi repository: \
 `cfloquet@db01:~# sudo yum-config-manager --enable remi-php73`
  - Now we can install all of the most common php modules, and test it with php-v:
 ```
-cfloquet@db01:~# sudo yum install php php-common php-opcache php-mcrypt php-cli php-gd php-curl php-mysqlnd
+cfloquet@db01:~# sudo yum install -y php php-common php-opcache php-mcrypt php-cli php-gd php-curl php-mysqlnd
 cfloquet@db01:~# php -v
 ```
 - Now that we have an updated PHP installed, we can move onto installing PhpMyAdmin and Apache. 
