@@ -208,3 +208,39 @@ cfloquet@db01:~# sudo yum install -y epel-release && yum -y update
 - Now that we have everything updated, we can move onto installing PhpMyAdmin and Apache. 
 ```
 cfloquet@db01:~# sudo yum install -y httpd && sudo yum install -y phpmyadmin
+cfloquet@db01:~# cd /var/www/html
+cfloquet@db01:~# wget https://files.phpmyadmin.net/phpMyAdmin/4.9.4/phpMyAdmin-4.9.4-all-languages.zip
+``` 
+- Now that we have everything downloaded, lets extract the zip file and set allow apache access.
+```
+cfloquet@db01:~# unzip phpMyAdmin-4.9.4-all-languages.zip
+cfloquet@db01:~# mv phpMyAdmin-4.9.4-all-languages phpmyadmin
+cfloquet@db01:~# chown -R apache:apache /var/www/html/phpmyadmin
+```
+- Now lets go into /var/www/html/phpmyadmin and set our root password through the config file:
+```
+cfloquet@db01:~# cd /var/www/html/phpmyadmin
+cfloquet@db01:~# mv config.sample.inc.php config.inc.php
+cfloquet@db01:~# nano config.inc.php
+...
+$cfg['blowfish_secret'] = 'your-secure-password';
+...
+```
+- Finally after setting your password and saving the file, import the tables for phpMyAdmin with the following command: \ 
+`cfloquet@db01:~# mysql < sql/create_tables.sql -u root -p` 
+ - Now we need to go to /etc/http/conf.d/ to edit the Apache virtual host config file:
+```
+cfloquet@db01:~# nano /etc/httpd/conf.d/phpmyadmin.conf
+cfloquet@db01:~# systemctl restart httpd
+```
+ - Rather than printing the entire conf file here, I've uploaded a sample of mine to the code section
+cfloquet@db01:~#
+
+
+
+
+
+
+
+
+
