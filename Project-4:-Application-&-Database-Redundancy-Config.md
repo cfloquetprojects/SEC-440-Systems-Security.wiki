@@ -178,5 +178,21 @@ log_bin                = mysql-bin
 ...
 cfloquet@db02:~# sudo systemctl restart mariadb
 ```
+ - Next we need to add some extended configuration for the slave to connect to the master with:
+```
+cfloquet@db02:~# sudo -u root -p
+mysql> STOP SLAVE;
+mysql>CHANGE MASTER TO
+-> MASTER_HOST='IP_OF_MASTER_HOST',
+-> MASTER_USER='replicate',
+-> MASTER_PASSWORD='strong_password',
+-> MASTER_LOG_FILE='mysql-bin.000001', # This is the file we made note of earlier
+-> MASTER_LOG_POS=1427; # Ensure this matches the value that we noted earlier!
+mysql> START SLAVE;
+mysql> FLUSH PRIVILEGES;
+mysql> exit
+cfloquet@db02:~# systemctl restart mariadb
+```
+
 
 
