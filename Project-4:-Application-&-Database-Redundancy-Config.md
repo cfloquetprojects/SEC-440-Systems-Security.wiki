@@ -15,6 +15,8 @@ cfloquet@u1:~$ sudo yum -y install keepalived
  - Lastly, we don't want to forget to enable and start our keepalived service: 
 ```
 cfloquet@u1:~$ sudo systemctl enable keepalived
+cfloquet@u1:~$ firewall-cmd --add-rich-rule='rule protocol value="vrrp" accept' --permanent
+cfloquet@u1:~$ firewall-cmd --reload
 cfloquet@u1:~$ sudo systemctl start keepalived
 ```
 ## Installing MariaDB on CentOS Hosts:
