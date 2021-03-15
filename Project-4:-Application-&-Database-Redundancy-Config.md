@@ -145,9 +145,20 @@ Alias /blog /path/to/wordpress
 ```
  - Our final step is editing the 000-default.conf file to switch the "DocumentRoot" to your wordpress folder
 `cfloquet@db01:~# systemctl restart apache2`
-### 
 
+ - You should now be able to reach your wordpress installation page, if not, then be sure your credentials for wp-config.php on your web server match up with your database user, and test remotely logging in again. 
 
-
+## Setting up Automatic Replication on DB01 and DB02:
+ - If one of our databases goes down or becomes corrupted, we want to have a failover that has all of the data that our primary has come online immediately. 
+ - We can set this up with relative ease using MySQL replication, so lets start by configuring our /etc/my.cnf file on db01. Please remember that these commands are only shown being entered on one host, but should be reflected across as many hosts you would like to add to your redundant pool of databases. 
+```
+cfloquet@db01:~# sudo nano /etc/my.cnf
+...
+bind-address           = *reachableIPofDatabase*  # This should already be set
+server-id              = 1   # This associates to the number of hosts you have in pool, db02 will be 2!
+log_bin                = mysql-bin
+...
+cfloquet@db01:~# sudo systemctl restart mariadb
+```
 
 
