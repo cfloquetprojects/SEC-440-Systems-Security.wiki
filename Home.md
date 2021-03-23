@@ -1,18 +1,18 @@
 Welcome to Charlie's SEC-440-Systems-Security wiki!
 
-## Project 1: Network Redundancy
+### Project 1: Network Redundancy
 [Config Steps & Notes](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-1:-Network-Redundancy)
 
 [Reflection & Lessons Learned](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-1:-Network-Redundancy-Reflection)
 
 [Test Commands & Demo](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-1:-Network-Redundancy-Test-&-Demo)
 
-## Project 2: Web Redundancy
+### Project 2: Web Redundancy
 [Config Steps & Notes](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-2:-Web-&-Proxy-Redundancy)
 
 [Test Commands & Demo](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-2:-Web-&-Proxy-Redundancy-Demo)
 
-## Project 3: Ransomware POC & Mitigation
+### Project 3: Ransomware POC & Mitigation
 [Ransomware Mitigation on Windows](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-3:-Ransomware-Mitigation-on-Windows)
 
 [Ransomware POC](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-3:-Ransomware-POC)
@@ -21,7 +21,12 @@ Welcome to Charlie's SEC-440-Systems-Security wiki!
 
 [Ransomware Reflection](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-3:-Reflection)
 
-## Project 4: Application and Database Redundancy
+### Project 4: Application and Database Redundancy
 [Application and Database Redundancy Config Steps](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-4:-Application-&-Database-Redundancy-Config)
 
 [Application and Database Redundancy Reflection & Live Demo](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Application-&-Database-Redundancy-Reflection-&-Live-Demo)
+
+### Project 5: Implementation of NoWire VPN
+
+[Configuring SSH Key Pair for Remote Access to Cloud Linux Box](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-5:-Remote-SSH-Authentication-using-SSH-Keys)
+
