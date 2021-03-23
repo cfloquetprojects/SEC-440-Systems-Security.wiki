@@ -30,3 +30,4 @@ Welcome to Charlie's SEC-440-Systems-Security wiki!
 
 [Configuring SSH Key Pair for Remote Access to Cloud Linux Box](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-5:-Remote-SSH-Authentication-using-SSH-Keys)
 
+[NoWire Config Steps & Documentation](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/wiki/Project-5:-Wireguard-(Transport-Mode)-Setup-&-Config-Notes)
