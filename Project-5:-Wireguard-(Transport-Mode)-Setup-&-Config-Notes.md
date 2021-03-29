@@ -30,9 +30,14 @@ root@sec440wg:/etc/wireguard# cat pubkey
 root@sec440wg:/etc/wireguard# vi wg0.conf
 ...
 [Interface]
-Address = lan_ip_of_wireguard_server/CIDR
-ListenPort = insert_ephemeral_port (12000)
-PrivateKey = insert_generated_private_key
+PrivateKey = private_key_of_wg_server
+Address = internal_wg_server_ip (ex: 10.20.10.1/24)
+ListenPort = 51263 (must be allowed through firewalls)
+
+[Peer]
+PublicKey = public_key_of_peer
+PreSharedKey = preshared_key
+AllowedIPs = ip_of_VPN_client/32
 ...
 root@sec440wg:/etc/wireguard# cat wg0.conf
 ```
@@ -55,25 +60,23 @@ root@wgclient:~# cd /etc/wireguard
 root@wgclient:/etc/wireguard# wg genkey | tee privatekey | wg pubkey > publickey
 root@wgclient:/etc/wireguard# nano wg0.conf
 ...
+# client config
 [Interface]
-PrivateKey = CLIENT_PRIVATE_KEY
-Address = SERVER_PUBLIC_IP
-SaveConfig = true
-ListenPort = LISTENING PORT (above 1024, ex. 51820)
-DNS = 8.8.8.8,1.1.1.1
+PrivateKey = client_private_key
+Address = ip_of_client_within_target_subnet/24
+DNS = 10.8.0.1,8.8.8.8
+ListenPort = 4826
+MTU = 1280
 
 [Peer]
-PublicKey = CLIENT_PUBLIC_KEY
-AllowedIPs = CLIENT_IP/24
-PreSharedKey = XXYY
+AllowedIPs = 0.0.0.0/0,::/0
+Endpoint = _public_ip_of_target_vpn_server
+PersistentKeepalive = 25
+PresharedKey = pre_shared_key
+PublicKey = server_pubic_key
+
 ...
 
-root@wgclient:/etc/wireguard#
+cfloquet@wgclient:/etc/wireguard# sudo wg-quick up wg0
 
-### Installing Apache and PHP:
- - We will begin by installing the requisite software, which starts with updating packages and getting apache2:
-```
-charles_floquet@sec440wg:~$ apt-get -y install apache2
-charles_floquet@sec440wg:~$ systemctl enable apache2
-charles_floquet@sec440wg:~$ systemctl start apache2
-```
+
