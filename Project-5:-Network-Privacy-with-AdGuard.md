@@ -23,9 +23,15 @@
 # we can leave out the --permanent flag for 3000/tcp since this is only required for initial setup
 [cfloquet@adguard01 ~]$ firewall-cmd --add-port=3000/tcp 
 [cfloquet@adguard01 ~]$ firewall-cmd --add-service=http --permanent
+# we can also add the firewall rules for accepting DNS traffic while we are here
+[cfloquet@adguard01 ~]$ firewall-cmd --add-port=53/udp --permanent
+[cfloquet@adguard01 ~]$ firewall-cmd --add-port=53/tcp --permanent
 [cfloquet@adguard01 ~]$ firewall-cmd --reload
-[root@adguard01 ~]# netstat -plunt | grep 3000
-tcp6   	0  	0 :::3000       :::*     LISTEN       2969/AdGuardHome
+[root@adguard01 ~]# netstat -plunt | grep -E '3000|80|53'
+tcp6   	0  	0 :::3000          :::*        LISTEN       2969/AdGuardHome
+tcp6   	0  	0 10.0.5.150:3000  0.0.0.0:*   LISTEN       2969/AdGuardHome
+tcp6   	0  	0 :::53            :::*        LISTEN       2969/AdGuardHome
+udp6   	0  	0 :::53            :::*                     2969/AdGuardHome
 ```
  - Now we should be able to reach out AdGuardHome instance through `http://your_server_ip:3000`:
 
@@ -47,10 +53,7 @@ vyos@vyos01# save
 vyos@vyos01# exit
 vyos@vyos01:~$ nslookup champlain.edu
 ```
- - 
-
-
-
+ - For the purposes of this project I am using a Windows 2016 Server box to act as the client who will be most closely monitored, and set the DNS server statically as the AdGuardHome box. 
 
 ## Resources Use:
  - Any & all documentation associated with this project I was able to find on [AdGuard Home's GitHub Project Page](https://github.com/AdguardTeam/AdGuardHome)
