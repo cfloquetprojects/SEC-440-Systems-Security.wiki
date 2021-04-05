@@ -20,7 +20,9 @@
  - That was the entire installation process, and we are able to interact with the application (to restart, check status, or even uninstall) using the /opt/AdGuardHome/AdGuardHome path.
  - We can now add the nessecary port to our firewall and check that it's running:
 ```
-[cfloquet@adguard01 ~]$ firewall-cmd --add-port=3000/tcp --permanent
+# we can leave out the --permanent flag for 3000/tcp since this is only required for initial setup
+[cfloquet@adguard01 ~]$ firewall-cmd --add-port=3000/tcp 
+[cfloquet@adguard01 ~]$ firewall-cmd --add-service=http --permanent
 [cfloquet@adguard01 ~]$ firewall-cmd --reload
 [root@adguard01 ~]# netstat -plunt | grep 3000
 tcp6   	0  	0 :::3000       :::*     LISTEN       2969/AdGuardHome
@@ -38,12 +40,14 @@ tcp6   	0  	0 :::3000       :::*     LISTEN       2969/AdGuardHome
  - You may be using a different solution for the gateway, but I will put the command I used to alter the DNS server of vyos01 for the sake of completion:
 ```
 vyos@vyos01:~$ configure
-vyos@vyos01# set system name-server IP_OF_YOUR_DNS_SERVER
+vyos@vyos01# set system name-server <address>
+vyos@vyos01# set service dns forwarding name-server <address>
 vyos@vyos01# commit
 vyos@vyos01# save
 vyos@vyos01# exit
 vyos@vyos01:~$ nslookup champlain.edu
 ```
+ - 
 
 
 
