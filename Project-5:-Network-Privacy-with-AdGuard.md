@@ -33,6 +33,21 @@ tcp6   	0  	0 :::3000       :::*     LISTEN       2969/AdGuardHome
 
 ![AdGuard config](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/blob/a57afabcafa9475b502395582984bf790eaaba6e/adguardconfig.PNG)
 
+ - The last few steps will ask us to define a username and complex password to use as the admin account for accessing the AdGuard Home Web interace, as well as giving us an overview of what config steps we still have to make to make full use out of AdGuard home. 
+ - Namely, this entails changing the preferred DNS server for our primary gateway (vyos01) to match the IP address of our internally hosted AdGuard Home DNS Server for it to start receiving & filtering traffic. 
+ - You may be using a different solution for the gateway, but I will put the command I used to alter the DNS server of vyos01 for the sake of completion:
+```
+vyos@vyos01:~$ configure
+vyos@vyos01# set system name-server IP_OF_YOUR_DNS_SERVER
+vyos@vyos01# commit
+vyos@vyos01# save
+vyos@vyos01# exit
+vyos@vyos01:~$ nslookup champlain.edu
+```
+
+
+
+
 ## Resources Use:
  - Any & all documentation associated with this project I was able to find on [AdGuard Home's GitHub Project Page](https://github.com/AdguardTeam/AdGuardHome)
 
