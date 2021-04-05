@@ -7,6 +7,32 @@
  - AdGuard home offers both automated and manual installation methods, and has very helpful Docker images to better silo the services you are running on a given box. 
  - For the purposes of this project/assignment, I am just trying to explore the functionality and effectiveness of AdGuard home as a tool, and will likely dive deeper into implementing AdGuard home as a container in my home lab if it works well. 
   - The automated installed worked extremely well within the context of this assignment, and only required some minor config tweaks and changes, the command for which is shown below. 
+```
+[cfloquet@adguard01 ~]$ sudo curl -sSL https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/scripts/install.sh | sh
+[cfloquet@adguard01 ~]$ sudo /opt/AdGuardHome/AdGuardHome -s start
+[cfloquet@adguard01 ~]# sudo /opt/AdGuardHome/AdGuardHome -s status
+<...>
+2021/04/05 08:03:57 [info] Service control action: status
+2021/04/05 08:03:57 [info] Service is running
+2021/04/05 08:03:57 [info] Action status has been done successfully on linux-systemd
+<...>
+``` 
+ - That was the entire installation process, and we are able to interact with the application (to restart, check status, or even uninstall) using the /opt/AdGuardHome/AdGuardHome path.
+ - We can now add the nessecary port to our firewall and check that it's running:
+```
+[cfloquet@adguard01 ~]$ firewall-cmd --add-port=3000/tcp --permanent
+[cfloquet@adguard01 ~]$ firewall-cmd --reload
+[root@adguard01 ~]# netstat -plunt | grep 3000
+tcp6   	0  	0 :::3000       :::*     LISTEN       2969/AdGuardHome
+```
+ - Now we should be able to reach out AdGuardHome instance through `http://your_server_ip:3000`:
+
+![AdGuard Home Install](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/blob/4011e0c2fea0063113b74145511a257b52bc3875/adguardinstall.PNG)
+
+ - Below shows the interface settings I applied, only allowing admin logon from the LAN, but listening for DNS queries from both LAN and OPT networks.
+
+![AdGuard config](https://github.com/net-330-cfloquet/SEC-440-Systems-Security/blob/a57afabcafa9475b502395582984bf790eaaba6e/adguardconfig.PNG)
 
 ## Resources Use:
  - Any & all documentation associated with this project I was able to find on [AdGuard Home's GitHub Project Page](https://github.com/AdguardTeam/AdGuardHome)
+
