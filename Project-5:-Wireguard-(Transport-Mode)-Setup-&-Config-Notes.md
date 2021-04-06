@@ -64,7 +64,7 @@ root@wgclient:/etc/wireguard# nano wg0.conf
 [Interface]
 PrivateKey = client_private_key
 Address = ip_of_client_within_target_subnet/24
-DNS = 10.8.0.1,8.8.8.8
+DNS = 8.8.8.8
 ListenPort = 4826
 MTU = 1280
 
