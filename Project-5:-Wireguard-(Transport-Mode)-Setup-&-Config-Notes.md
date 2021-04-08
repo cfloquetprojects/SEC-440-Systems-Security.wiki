@@ -44,8 +44,8 @@ root@sec440wg:/etc/wireguard# cat wg0.conf
  - The only ports you need to open on the firewall are the port you specified for listening, and DNS.
 ```
 [root@wg01 ~]# firewall-cmd --add-port=51263/udp --permanent
-[root@wg01 ~]# firewall-cmd --add-port=51263/udp --permanent
-[root@wg01 ~]# firewall-cmd --add-port=51263/tcp --permanent
+[root@wg01 ~]# firewall-cmd --add-port=53/udp --permanent
+[root@wg01 ~]# firewall-cmd --add-port=53/tcp --permanent
 [root@wg01 ~]# firewall-cmd --reload
 ```
  - Now lets move over to our Wireguard client (Linux) to begin the client setup before returning to the server. 
