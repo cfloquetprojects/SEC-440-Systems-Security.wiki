@@ -101,7 +101,7 @@ Address = internal_wg_server_ip (ex: 10.20.10.1/24)
 ListenPort = 51263 (must be allowed through firewalls)
 
 PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o <name_of_interface> -j MASQUERADE; iptables -A INPUT -s <vpn_network/CIDR> -p udp -m udp --dport 53 -m conntrack --ctstate NEW -j ACCEPT
-PostDown = 
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o <name_of_interface> -j MASQUERADE; iptables -D INPUT -s <vpn_network/CIDR> -p udp -m udp --dport 53 -m conntrack --ctstate NEW -j ACCEPT
 
 [Peer]
 PublicKey = public_key_of_peer
@@ -109,4 +109,15 @@ PreSharedKey = preshared_key
 AllowedIPs = ip_of_VPN_client/32
 <...>
 root@wireguard:~#
-root@wireguard:~#
+```
+
+### Client Config for Split/Full Tunnel
+ - Now we are able to configure the client to forward all traffic, or just traffic destined for the remote LAN. 
+```
+[Peer]
+PublicKey = public_key_of_wireguard_server
+PreSharedKey = preshared_key
+AllowedIps = desired_network_ID/CIDR, 0.0.0.0/0 # use this if you want all VPN traffic (full-tunnel)
+EndPoint =  public_ip_of_vpn_server:port
+```
+
