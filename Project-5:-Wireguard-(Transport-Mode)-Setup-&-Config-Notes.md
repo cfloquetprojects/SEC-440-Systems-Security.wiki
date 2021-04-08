@@ -76,7 +76,37 @@ PresharedKey = pre_shared_key
 PublicKey = server_pubic_key
 
 ...
-
 cfloquet@wgclient:/etc/wireguard# sudo wg-quick up wg0
+```
+ - You should now be able to connect to your target wireguard server and ping the gateway interface. 
 
+## Configure Routing, Tunneling, and NAT for WireGuard:
+ - First we need to set the wireguard server to be able to route traffic. 
+```
+root@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
+0
+# If the returned result is 1, skip the next step
+root@wireguard:~# echo 1 > /proc/sys/net/ipv4/ip_forward
+root@wireguard:~# sysctl -p
+root@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
+1
+```
+ - Now we can add two lines to our existing wg0.conf file, PostUp and PostDown:
+```
+root@wireguard:~# nano /etc/wireguard/wg0.conf
+<...>
+[Interface]
+PrivateKey = private_key_of_wg_server
+Address = internal_wg_server_ip (ex: 10.20.10.1/24)
+ListenPort = 51263 (must be allowed through firewalls)
 
+PostUp = 
+PostDown = 
+
+[Peer]
+PublicKey = public_key_of_peer
+PreSharedKey = preshared_key
+AllowedIPs = ip_of_VPN_client/32
+<...>
+root@wireguard:~#
+root@wireguard:~#
