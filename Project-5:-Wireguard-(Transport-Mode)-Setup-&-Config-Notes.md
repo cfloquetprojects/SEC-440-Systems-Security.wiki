@@ -100,7 +100,7 @@ PrivateKey = private_key_of_wg_server
 Address = internal_wg_server_ip (ex: 10.20.10.1/24)
 ListenPort = 51263 (must be allowed through firewalls)
 
-PostUp = 
+PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o <name_of_interface> -j MASQUERADE; iptables -A INPUT -s <vpn_network/CIDR> -p udp -m udp --dport 53 -m conntrack --ctstate NEW -j ACCEPT
 PostDown = 
 
 [Peer]
