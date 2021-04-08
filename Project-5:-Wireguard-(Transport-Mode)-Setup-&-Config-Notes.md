@@ -91,9 +91,9 @@ cfloquet@wgclient:/etc/wireguard# sudo wg-quick up wg0
 ```
 root@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
 0
-# If the returned result is 1, skip the next step
-root@wireguard:~# echo 1 > /proc/sys/net/ipv4/ip_forward
-root@wireguard:~# sysctl -p
+# If the returned result is 1, skip the next step, where we make it permanent
+root@wireguard:~# echo "net.ipv4.ip_forward = 1" > /etc/sysctl.conf
+root@wireguard:~# sysctl -w net.ipv4.ip_forward=1
 root@wireguard:~# cat /proc/sys/net/ipv4/ip_forward
 1
 ```
